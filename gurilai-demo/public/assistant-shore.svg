@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" preserveAspectRatio="none">
+ <defs>
+  <path id="coast" d="M15 55Q-2 19 64 24Q88 0 144 15Q171 2 202 13Q262 0 301 17Q371 5 376 38Q407 57 383 92Q402 121 378 137Q394 178 331 176Q304 199 254 182Q194 203 164 184Q101 197 76 176Q15 187 19 149Q-4 128 17 103Q-1 81 15 55Z"/>
+ </defs>
+ <use href="#coast" fill="#56dac0" stroke="#95f1d7" stroke-width="14"/>
+ <use href="#coast" fill="#f4cd79" stroke="#fff4cc" stroke-width="5"/>
+ <use href="#coast" transform="translate(19 14) scale(.91 .85)" fill="#638e46"/>
+ <path d="M26 42Q4 29 9 10L31 27Q22 7 41 1Q49 27 32 44ZM369 161Q392 143 397 152L380 168Q400 166 395 180Q373 184 369 161Z" fill="#236a4a"/>
+ <path d="M31 21C17 8 11 26 22 28C5 34 25 47 30 35C36 50 51 33 39 28C54 19 38 9 31 21Z" fill="#ef5252"/>
+ <circle cx="31" cy="28" r="5" fill="#ffe376"/>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "name": "gurilai-demo-studio-integration",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "gurilai-demo"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=submagic-fa",
+    "build": "npm run build --workspace=submagic-fa",
+    "start": "npm run start --workspace=submagic-fa",
+    "lint": "npm run lint --workspace=submagic-fa"
+  }
+}

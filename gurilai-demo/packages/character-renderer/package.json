@@ -1,0 +1,17 @@
+{
+  "name": "@gurilai/character-renderer",
+  "version": "1.0.0",
+  "description": "PixiJS v8 2D skeletal character, facial expression, outfit layer, prop, and parallax scene renderer for Gurilai.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@gurilai/shared-types": "*",
+    "@gurilai/character-core": "*",
+    "@gurilai/character-animation": "*",
+    "pixi.js": "^8.23.0"
+  }
+}

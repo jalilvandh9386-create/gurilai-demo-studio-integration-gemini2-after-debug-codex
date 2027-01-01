@@ -1,0 +1,27 @@
+{
+  "name": "@gurilai/backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "UI-agnostic Gurilai MVP Backend API powered by MariaDB (WAMP compatible), Kavenegar OTP, anti-abuse token ledger, DB rate limiting, and isolated AI Gateway.",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "lint": "tsc --noEmit",
+    "set-admin": "tsx src/scripts/set-admin.ts"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "express-async-errors": "^3.1.1",
+    "mysql2": "^3.14.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.0"
+  }
+}

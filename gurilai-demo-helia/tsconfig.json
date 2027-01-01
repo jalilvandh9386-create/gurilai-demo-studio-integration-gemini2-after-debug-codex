@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@gurilai/shared-types": ["./packages/shared-types/src/index.ts"],
+      "@gurilai/character-core": ["./packages/character-core/src/index.ts"],
+      "@gurilai/character-face": ["./packages/character-face/src/index.ts"],
+      "@gurilai/character-animation": ["./packages/character-animation/src/index.ts"],
+      "@gurilai/character-assets": ["./packages/character-assets/src/index.ts"],
+      "@gurilai/character-renderer": ["./packages/character-renderer/src/index.ts"],
+      "@gurilai/character-ai": ["./packages/character-ai/src/index.ts"],
+      "@gurilai/character-ai/server": ["./packages/character-ai/src/OpenAIServerProvider.ts"],
+      "@gurilai/character-react": ["./packages/character-react/src/index.ts"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": ["node_modules"]
+}

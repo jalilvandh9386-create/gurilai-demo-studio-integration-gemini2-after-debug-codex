@@ -1,0 +1,484 @@
+.assistant-discovery .discovery-toolbar {
+  background:#0a5e39ed;
+  color:#fff;
+}
+.discovery-back {
+  flex:none;
+  padding:8px 14px;
+  border:1px solid #b6f77ba6;
+  border-radius:12px;
+  color:#fff;
+  font-size:.8rem;
+  font-weight:700;
+}
+
+/* Single Unified Endless Tree Layout (extends seamlessly off top & bottom edges) */
+.discovery-great-tree {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  padding-top:28px;
+  padding-bottom:124px;
+}
+
+.discovery-trunk-leaf,
+.discovery-foliage-tip-lg,
+.discovery-foliage-tip-md,
+.discovery-foliage-tip-sm,
+.discovery-foliage-span-out,
+.discovery-foliage-span-in,
+.discovery-foliage-collar-lg,
+.discovery-foliage-collar-sm {
+  position:absolute;
+  pointer-events:none;
+  filter:drop-shadow(0 5px 8px rgba(4,44,18,0.28));
+}
+
+/* Single Continuous Massive Central Wooden Trunk (completely uniform & smooth edge-to-edge) */
+.discovery-central-trunk {
+  position:absolute;
+  top:-2px;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:38px;
+  z-index:1;
+  border-inline:1.5px solid #3c1e0c;
+  background:linear-gradient(
+    90deg,
+    #462612 0%,
+    #6a3d1e 22%,
+    #8f5931 44%,
+    #9e6539 56%,
+    #6e4020 78%,
+    #41220e 100%
+  );
+  box-shadow:0 8px 24px rgba(4,34,16,0.34);
+}
+
+.discovery-trunk-leaf-1 { width:78px; height:45px; left:-54px; top:14%; transform:scaleX(-1) rotate(-18deg); }
+.discovery-trunk-leaf-2 { width:56px; height:33px; right:-42px; top:48%; transform:rotate(-12deg); }
+.discovery-trunk-leaf-3 { width:68px; height:40px; left:-46px; top:79%; transform:scaleX(-1) rotate(12deg); }
+
+.discovery-tiers {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+}
+
+.discovery-tier {
+  position:relative;
+  min-height:244px;
+  color:#fff;
+}
+
+.discovery-tier + .discovery-tier {
+  margin-top:-52px;
+}
+
+.discovery-tier-bough {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:120px;
+  z-index:0;
+  pointer-events:none;
+  overflow:visible;
+}
+
+/* Lush Varied-Size Tropical Leaves Balanced Along Branch Tips, Twigs & Collar (Clear of Gorilla) */
+.discovery-tier-foliage {
+  position:absolute;
+  inset:0 0 auto;
+  height:110px;
+  z-index:3;
+  pointer-events:none;
+}
+
+.discovery-foliage-tip-lg { width:84px; height:49px; top:-8px; }
+.discovery-foliage-tip-md { width:62px; height:36px; top:16px; }
+.discovery-foliage-tip-sm { width:44px; height:26px; top:-22px; }
+.discovery-foliage-span-out { width:56px; height:33px; top:-16px; }
+.discovery-foliage-span-in { width:48px; height:28px; top:-14px; }
+.discovery-foliage-collar-lg { width:78px; height:46px; top:8px; }
+.discovery-foliage-collar-sm { width:50px; height:29px; top:36px; }
+
+.discovery-tier[data-side="left"] .discovery-foliage-tip-lg {
+  left:2%;
+  transform:scaleX(-1) rotate(-14deg);
+}
+.discovery-tier[data-side="left"] .discovery-foliage-tip-md {
+  left:4%;
+  transform:scaleX(-1) rotate(-42deg);
+}
+.discovery-tier[data-side="left"] .discovery-foliage-tip-sm {
+  left:9%;
+  transform:rotate(18deg);
+}
+.discovery-tier[data-side="left"] .discovery-foliage-span-out {
+  left:14%;
+  transform:scaleX(-1) rotate(10deg);
+}
+.discovery-tier[data-side="left"] .discovery-foliage-span-in {
+  left:32%;
+  transform:rotate(16deg);
+}
+.discovery-tier[data-side="left"] .discovery-foliage-collar-lg {
+  left:41%;
+  transform:scaleX(-1) rotate(22deg);
+}
+.discovery-tier[data-side="left"] .discovery-foliage-collar-sm {
+  left:43%;
+  transform:rotate(-20deg);
+}
+
+.discovery-tier[data-side="right"] .discovery-foliage-tip-lg {
+  right:2%;
+  transform:rotate(-14deg);
+}
+.discovery-tier[data-side="right"] .discovery-foliage-tip-md {
+  right:4%;
+  transform:rotate(-42deg);
+}
+.discovery-tier[data-side="right"] .discovery-foliage-tip-sm {
+  right:9%;
+  transform:scaleX(-1) rotate(18deg);
+}
+.discovery-tier[data-side="right"] .discovery-foliage-span-out {
+  right:14%;
+  transform:rotate(10deg);
+}
+.discovery-tier[data-side="right"] .discovery-foliage-span-in {
+  right:32%;
+  transform:scaleX(-1) rotate(16deg);
+}
+.discovery-tier[data-side="right"] .discovery-foliage-collar-lg {
+  right:41%;
+  transform:rotate(22deg);
+}
+.discovery-tier[data-side="right"] .discovery-foliage-collar-sm {
+  right:43%;
+  transform:scaleX(-1) rotate(-20deg);
+}
+
+/* Node Anchored Under Branch at Left (24%) or Right (76%) */
+.discovery-branch-node {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:196px;
+  padding-top:164px;
+  margin-left:24%;
+  transform:translateX(-50%);
+  z-index:4;
+}
+
+.discovery-tier[data-side="right"] .discovery-branch-node {
+  margin-left:76%;
+}
+
+.discovery-tier[data-pose="hang"] .discovery-branch-node {
+  padding-top:140px;
+}
+
+.discovery-swing-scale {
+  position:absolute;
+  top:22px;
+  left:50%;
+  transform:translateX(-50%) scale(0.82);
+  transform-origin:top center;
+  z-index:3;
+  pointer-events:none;
+}
+
+.discovery-swing {
+  position:relative;
+  width:172px;
+  padding-top:8px;
+  transform-origin:50% 0;
+  animation:discovery-sway 3.8s ease-in-out infinite alternate;
+}
+
+.discovery-swing::before {
+  content:"";
+  position:absolute;
+  inset:-4px 22px auto;
+  height:142px;
+  z-index:1;
+  border-inline:3px solid #d6aa56;
+  border-radius:4px;
+  pointer-events:none;
+}
+
+.discovery-swing::after {
+  content:"";
+  position:absolute;
+  top:132px;
+  inset-inline:14px;
+  height:9px;
+  z-index:1;
+  border-radius:6px;
+  background:linear-gradient(#a46a36,#6b3f1d);
+  box-shadow:inset 0 2px #ddb073, 0 3px 6px rgba(0,0,0,0.3);
+  pointer-events:none;
+}
+
+/* Hanging pose: hands raised to branch centerline (y=22px, i.e., y=0 of discovery-swing-scale) */
+.discovery-tier[data-pose="hang"] .discovery-swing {
+  margin-top:-40px;
+  padding-top:0;
+  transform-origin:50% 40px;
+  animation:discovery-vine 4.5s ease-in-out -1.6s infinite alternate;
+}
+
+.discovery-tier[data-pose="hang"] .discovery-swing::before,
+.discovery-tier[data-pose="hang"] .discovery-swing::after {
+  content:none;
+}
+
+.discovery-portrait {
+  position:relative;
+  z-index:2;
+  width:100%;
+  aspect-ratio:1;
+}
+
+.discovery-node-actions {
+  position:relative;
+  z-index:5;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+}
+
+.discovery-tree-trigger {
+  display:grid;
+  place-items:center;
+  min-height:36px;
+  border-radius:16px;
+  cursor:pointer;
+}
+
+.discovery-tree-trigger span {
+  max-width:100%;
+  overflow-wrap:anywhere;
+  padding:5px 15px;
+  border:1.5px solid #d4f887d0;
+  border-radius:14px 6px;
+  background:#0a5e39f4;
+  box-shadow:0 4px 12px rgba(4,34,16,0.28);
+  font-size:.875rem;
+  font-weight:800;
+}
+
+.discovery-tree-trigger[aria-expanded=true] span { border-color:#f4df94; }
+.discovery-tree-trigger:focus-visible,.discovery-leaf:focus-visible {
+  outline:2px solid #fff0a0;
+  outline-offset:3px;
+}
+
+.discovery-leaves {
+  position:relative;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:6px 9px;
+  padding-top:9px;
+}
+
+.discovery-leaves::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:50%;
+  height:14px;
+  border-left:3px solid #96eb65;
+  pointer-events:none;
+}
+
+.discovery-leaf {
+  display:grid;
+  place-items:center;
+  min-height:44px;
+  padding:6px 14px;
+  border:1px solid #d6ef99b8;
+  border-radius:58% 10% 55% 11% / 65% 15% 65% 15%;
+  background:linear-gradient(155deg,transparent 48%,#ddf0a938 49% 51%,transparent 52%),
+    var(--discovery-leaf);
+  color:#fff;
+  font-size:.75rem;
+  font-weight:800;
+  cursor:pointer;
+  animation:discovery-unfold .23s ease-out both;
+}
+
+.discovery-leaf:last-child { border-radius:10% 58% 11% 55% / 15% 65% 15% 65%; }
+.discovery-leaf:hover { filter:brightness(1.15); }
+
+@media (min-width: 640px) {
+  .discovery-great-tree {
+    padding-top:42px;
+  }
+  .discovery-central-trunk {
+    width:62px;
+  }
+  .discovery-trunk-leaf-1 { width:102px; height:60px; left:-72px; }
+  .discovery-trunk-leaf-2 { width:72px; height:42px; right:-54px; }
+  .discovery-trunk-leaf-3 { width:88px; height:52px; left:-60px; }
+  .discovery-tier {
+    min-height:262px;
+  }
+  .discovery-tier + .discovery-tier {
+    margin-top:-88px;
+  }
+  .discovery-branch-node {
+    width:236px;
+    padding-top:194px;
+    margin-left:25%;
+  }
+  .discovery-tier[data-side="right"] .discovery-branch-node {
+    margin-left:75%;
+  }
+  .discovery-tier[data-pose="hang"] .discovery-branch-node {
+    padding-top:164px;
+  }
+  .discovery-swing-scale {
+    transform:translateX(-50%) scale(1);
+  }
+  .discovery-foliage-tip-lg { width:108px; height:63px; top:-10px; }
+  .discovery-foliage-tip-md { width:78px; height:46px; top:20px; }
+  .discovery-foliage-tip-sm { width:54px; height:32px; top:-26px; }
+  .discovery-foliage-span-out { width:70px; height:41px; top:-18px; }
+  .discovery-foliage-span-in { width:60px; height:35px; top:-16px; }
+  .discovery-foliage-collar-lg { width:98px; height:57px; top:10px; }
+  .discovery-foliage-collar-sm { width:62px; height:36px; top:42px; }
+}
+
+@keyframes discovery-sway {
+  from { rotate:-7deg; }
+  to { rotate:7deg; }
+}
+
+@keyframes discovery-vine {
+  from { transform:rotate(9deg); }
+  to { transform:rotate(-9deg); }
+}
+
+@keyframes discovery-unfold {
+  from { opacity:0; transform:translateY(-8px) scale(.86); }
+  to { opacity:1; transform:none; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .discovery-tier .discovery-swing,.discovery-leaf { animation:none; }
+}
+
+/* Sharp Vibrant Hawaiian Island Emerald & Lime Greens */
+.assistant-discovery {
+  --amz-sky-top: #1bc69d;
+  --amz-sky-mid: #4ce8af;
+  --amz-sky-bot: #129978;
+  --amz-mist: #dfffe9;
+  --amz-ridge-far: #138f54;
+  --amz-ridge-mid: #0c7542;
+  --amz-river: #20dbcb;
+  --amz-floor: #095833;
+  --amz-trunk: #6c4124;
+  --amz-canopy-dark: #0b7a3d;
+  --amz-canopy-mid: #16b54b;
+  --amz-canopy-light: #63ea48;
+  --amz-vine: #47d14d;
+  --leaf-light: #7ef249;
+  --leaf-shadow: #129e44;
+  --discovery-leaf: linear-gradient(155deg, #27c84d, #0f7e3c);
+}
+
+.assistant-discovery[data-period="morning"] {
+  --amz-sky-top: #37d2ab;
+  --amz-sky-mid: #74efc0;
+  --amz-sky-bot: #1ca67c;
+  --amz-mist: #e8ffed;
+  --amz-ridge-far: #16a160;
+  --amz-ridge-mid: #0e824b;
+  --amz-river: #32e8d6;
+  --amz-floor: #0b683b;
+  --amz-trunk: #784b2a;
+  --amz-canopy-dark: #0e8b43;
+  --amz-canopy-mid: #1fc756;
+  --amz-canopy-light: #72f04d;
+  --amz-vine: #5ae056;
+  --leaf-light: #93f752;
+  --leaf-shadow: #1bb34e;
+  --discovery-leaf: linear-gradient(155deg, #32d955, #128e42);
+}
+
+.assistant-discovery[data-period="afternoon"] {
+  --amz-sky-top: #26ab7c;
+  --amz-sky-mid: #53cc77;
+  --amz-sky-bot: #178753;
+  --amz-mist: #f6ffd0;
+  --amz-ridge-far: #1a9150;
+  --amz-ridge-mid: #11753e;
+  --amz-river: #25d1bd;
+  --amz-floor: #0c582e;
+  --amz-trunk: #724424;
+  --amz-canopy-dark: #107d38;
+  --amz-canopy-mid: #28b447;
+  --amz-canopy-light: #80e645;
+  --amz-vine: #60d444;
+  --leaf-light: #a6f048;
+  --leaf-shadow: #1f9940;
+  --discovery-leaf: linear-gradient(155deg, #40cc45, #157d36);
+}
+
+.assistant-discovery[data-period="night"] {
+  --amz-sky-top: #08303b;
+  --amz-sky-mid: #0e5252;
+  --amz-sky-bot: #06282a;
+  --amz-mist: #6be8d4;
+  --amz-ridge-far: #0a493c;
+  --amz-ridge-mid: #07382e;
+  --amz-river: #0f686e;
+  --amz-floor: #05251f;
+  --amz-trunk: #3c2920;
+  --amz-canopy-dark: #09422f;
+  --amz-canopy-mid: #117045;
+  --amz-canopy-light: #22a85b;
+  --amz-vine: #2fc269;
+  --leaf-light: #3ed46b;
+  --leaf-shadow: #0f683a;
+  --discovery-leaf: linear-gradient(155deg, #1ea355, #0d5439);
+}
+
+.discovery-rainforest {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--amz-sky-mid);
+}
+
+@keyframes amz-vine-breeze {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+.amz-vine-sway {
+  transform-origin: center top;
+  animation: amz-vine-breeze 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amz-vine-sway {
+    animation: none;
+  }
+}

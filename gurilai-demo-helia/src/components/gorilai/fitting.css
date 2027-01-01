@@ -1,0 +1,3032 @@
+.fit-room>*{min-width:0}
+.fit-room{padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
+.fit-room .fit-scene{
+ isolation:isolate;
+ overflow:hidden;
+ border-radius:0 0 24px 24px;
+ background:
+  radial-gradient(ellipse 80% 70% at 50% 62%,var(--g-accent-soft) 0%,transparent 74%),
+  linear-gradient(180deg,color-mix(in srgb,var(--g-bg-base) 92%,transparent) 0%,color-mix(in srgb,var(--g-surface) 94%,transparent) 100%);
+ border-bottom:1.5px solid var(--g-border);
+ box-shadow:0 12px 24px -14px rgba(18,12,6,.35);
+ backdrop-filter:blur(12px);
+ -webkit-backdrop-filter:blur(12px);
+}
+.fit-hud-name{
+ background:color-mix(in srgb,var(--g-surface-strong) 84%,transparent);
+ border:1px solid var(--g-border);
+ color:var(--g-text);
+ box-shadow:0 3px 10px -4px rgba(15,23,42,.22);
+ backdrop-filter:blur(8px);
+}
+.fit-hud-icon-btn{
+ background:color-mix(in srgb,var(--g-surface-strong) 86%,transparent);
+ border:1px solid var(--g-border);
+ color:var(--g-text-secondary);
+ box-shadow:0 3px 8px -3px rgba(15,23,42,.2);
+}
+.fit-hud-icon-btn[data-active="true"]{
+ background:var(--g-accent-soft);
+ border-color:var(--g-border-strong);
+ color:var(--g-accent-ink);
+}
+.fit-stage-core{
+ margin-top:2px;
+}
+.fit-room .fit-target{
+ width:min(27dvh,58vw,206px);
+ border-radius:22px;
+}
+.fit-stickers{
+ position:absolute;
+ inset-inline-end:2px;
+ bottom:4px;
+ z-index:20;
+ display:flex;
+ flex-direction:column;
+ gap:4px;
+}
+.fit-wardrobe-dock{
+ background:transparent;
+ border-color:transparent;
+ box-shadow:none;
+}
+.fit-target{
+ transition:background .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+.fit-target[data-drop="ready"]{
+ background:radial-gradient(ellipse at 50% 58%,rgba(48,207,175,.16) 0%,transparent 72%);
+ box-shadow:inset 0 0 0 2.5px rgba(48,207,175,.65);
+}
+.fit-target[data-drop="yes"]{
+ background:radial-gradient(ellipse at 50% 58%,rgba(52,211,153,.32) 0%,transparent 76%);
+ box-shadow:inset 0 0 0 3px #34d399,0 0 26px rgba(52,211,153,.45);
+ transform:scale(1.03);
+}
+.fit-target[data-drop="yes"] .gorilla-pedestal{
+ filter:drop-shadow(0 0 14px rgba(52,211,153,.8)) drop-shadow(0 4px 10px rgba(255,215,102,.45));
+ transform:scale(1.04);
+}
+.fit-curtain{position:absolute;inset:-3%;overflow:hidden;z-index:38;pointer-events:none}
+
+.fit-curtain i {
+  position:absolute;
+  inset:0;
+  animation:fit-leaf-sweep 1.32s cubic-bezier(.42,0,.25,1) both;
+  transform-origin:0 80%;
+}
+.fit-curtain i+i {scale:-1 1;transform-origin:center;animation-delay:55ms}
+.fit-curtain i::before,.fit-curtain i::after,.fit-curtain b {
+  content:"";
+  position:absolute;
+  left:-18%;
+  width:100%;
+  height:68%;
+  background:url("./palm.svg") center/100% 100% no-repeat;
+  filter:drop-shadow(0 4px 3px #062c2940);
+}
+.fit-curtain i::before {top:-12%;rotate:-10deg;filter:brightness(.82)}
+.fit-curtain i::after {top:16%;rotate:4deg}
+.fit-curtain b {top:46%;rotate:14deg;filter:brightness(.9)}
+@keyframes fit-leaf-sweep {
+  0%,100% {transform:translate3d(-112%,12%,0) rotate(-16deg)}
+  40%,55% {transform:translate3d(0,0,0) rotate(0deg)}
+}
+/* ---------- Top Hero Bar: Cute Round Game Avatars + Mini Candy Studio Pill ---------- */
+.fit-role-deck{
+ scroll-snap-type:x proximity;
+ -webkit-overflow-scrolling:touch;
+}
+.fit-hero-bubble{
+ scroll-snap-align:start;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:3px;
+ min-width:54px;
+ max-width:74px;
+ flex-shrink:0;
+ padding:0 2px;
+ border:0;
+ background:transparent;
+ cursor:pointer;
+ transition:transform .16s cubic-bezier(.22,1.28,.46,1);
+}
+.fit-hero-bubble:active{transform:scale(.92)}
+.fit-hero-ring{
+ position:relative;
+ display:grid;
+ place-items:center;
+ width:44px;
+ height:44px;
+ padding:2px;
+ border-radius:999px;
+ background:var(--g-surface-strong);
+ border:2px solid var(--g-border);
+ box-shadow:0 3px 8px -3px rgba(15,23,42,.28);
+ transition:transform .18s cubic-bezier(.22,1.28,.46,1),border-color .18s ease,box-shadow .18s ease;
+}
+.fit-hero-bubble[data-selected="true"] .fit-hero-ring{
+ transform:scale(1.08) translateY(-1px);
+ border-color:#14b8a6;
+ background:linear-gradient(135deg,#2dd4bf 0%,#ffd166 100%);
+ box-shadow:0 0 0 2px #fff,0 6px 14px -3px rgba(20,184,166,.52);
+}
+.fit-hero-dot{
+ position:absolute;
+ bottom:-2px;
+ left:50%;
+ transform:translateX(-50%);
+ width:10px;
+ height:10px;
+ border-radius:999px;
+ background:#10b981;
+ border:2px solid #fff;
+ box-shadow:0 1px 4px rgba(0,0,0,.3);
+}
+.fit-hero-name{
+ display:block;
+ max-width:70px;
+ font-size:10px;
+ font-weight:800;
+ line-height:1.15;
+ color:var(--g-text-muted);
+ text-align:center;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+.fit-hero-bubble[data-selected="true"] .fit-hero-name{
+ color:var(--g-text);
+ font-weight:900;
+}
+.fit-hero-bubble.is-add .fit-hero-ring{
+ border:2px dashed #14b8a6;
+ background:color-mix(in srgb,var(--g-accent-soft) 80%,transparent);
+ color:var(--g-accent-ink);
+}
+.fit-hero-bubble.is-add:hover .fit-hero-ring{
+ border-style:solid;
+ transform:scale(1.06);
+}
+.fit-studio-pill{
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ height:34px;
+ padding:0 11px;
+ margin-bottom:14px;
+ border-radius:999px;
+ border:1.5px solid rgba(255,255,255,.55);
+ background:linear-gradient(135deg,#a78bfa 0%,#7c3aed 100%);
+ color:#fff;
+ font-size:11px;
+ font-weight:900;
+ box-shadow:0 3px 0 #5b21b6,0 5px 12px -4px rgba(124,58,237,.45);
+ cursor:pointer;
+ transition:transform .14s ease,filter .15s ease;
+}
+.fit-studio-pill:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.fit-studio-pill:active{transform:translateY(2px);box-shadow:0 1px 0 #5b21b6}
+.fit-studio-pill[data-active="true"]{
+ background:linear-gradient(135deg,#2dd4bf 0%,#0d9488 100%);
+ box-shadow:0 3px 0 #0f766e,0 5px 14px -4px rgba(13,148,136,.5);
+}
+.fit-studio-spark{color:#fde047}
+
+/* ---------- Live Outfit Color Swatch Dock (directly beneath the gorilla) ---------- */
+.fit-color-dock{
+ position:relative;
+ z-index:20;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ margin-top:4px;
+ padding:6px 10px;
+ border-radius:999px;
+ background:color-mix(in srgb,var(--g-surface-strong) 88%,transparent);
+ border:1.5px solid var(--g-border);
+ box-shadow:0 4px 14px -4px rgba(15,23,42,.24);
+ backdrop-filter:blur(10px);
+ -webkit-backdrop-filter:blur(10px);
+}
+.fit-color-swatch{
+ display:grid;
+ place-items:center;
+ width:28px;
+ height:28px;
+ border-radius:999px;
+ border:2.5px solid #fff;
+ color:#fff;
+ box-shadow:0 2px 5px rgba(15,23,42,.28);
+ cursor:pointer;
+ transition:transform .14s cubic-bezier(.22,1.28,.46,1),box-shadow .14s ease;
+}
+.fit-color-swatch:hover{transform:scale(1.12)}
+.fit-color-swatch:active{transform:scale(.94)}
+.fit-color-swatch[aria-pressed="true"]{
+ transform:scale(1.14);
+ box-shadow:0 0 0 2.5px #0f766e,0 4px 10px rgba(15,23,42,.32);
+}
+.fit-color-custom{
+ position:relative;
+ display:block;
+ width:28px;
+ height:28px;
+ border-radius:999px;
+ border:2.5px solid #fff;
+ background:conic-gradient(#ef4444,#f59e0b,#22c55e,#06b6d4,#6366f1,#ec4899,#ef4444);
+ box-shadow:0 2px 5px rgba(15,23,42,.28);
+ cursor:pointer;
+ overflow:hidden;
+ transition:transform .14s ease;
+}
+.fit-color-custom:hover{transform:scale(1.12)}
+.fit-color-custom input[type="color"]{
+ position:absolute;
+ inset:-6px;
+ width:44px;
+ height:44px;
+ opacity:0;
+ cursor:pointer;
+}
+.fit-color-reset{
+ display:grid;
+ place-items:center;
+ width:26px;
+ height:26px;
+ border-radius:999px;
+ border:1px solid var(--g-border);
+ background:var(--g-surface-muted);
+ color:var(--g-text-secondary);
+ cursor:pointer;
+ transition:transform .14s ease,background .14s ease;
+}
+.fit-color-reset:hover{background:var(--g-surface);transform:rotate(-20deg)}
+
+/* ---------- Saved Styles Toolbar, Inline Composer & Gallery ---------- */
+.fit-styles-panel{
+ margin-top:6px;
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+}
+.fit-style-toolbar{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+}
+.fit-style-save-btn{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ min-height:42px;
+ padding:8px 16px;
+ border-radius:14px;
+ border:1.5px solid rgba(255,255,255,.35);
+ background:linear-gradient(180deg,#fbbf24 0%,#f59e0b 100%);
+ color:#3c1903;
+ font-size:12.5px;
+ font-weight:900;
+ box-shadow:0 3px 0 #b45309,0 6px 14px -4px rgba(245,158,11,.45);
+ cursor:pointer;
+ transition:transform .12s ease,filter .15s ease;
+}
+.fit-style-save-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.fit-style-save-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #b45309}
+.fit-style-util-btn{
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ min-height:42px;
+ padding:8px 13px;
+ border-radius:14px;
+ border:1.5px solid var(--g-border);
+ background:var(--g-surface);
+ color:var(--g-text);
+ font-size:12px;
+ font-weight:800;
+ box-shadow:0 2px 0 color-mix(in srgb,var(--g-border-strong) 45%,transparent);
+ cursor:pointer;
+ transition:transform .12s ease,background .15s ease;
+}
+.fit-style-util-btn:hover{background:var(--g-surface-strong)}
+.fit-style-util-btn:active{transform:translateY(2px)}
+
+.fit-style-composer{
+ padding:12px;
+ border-radius:18px;
+ border:1.5px solid color-mix(in srgb,#14b8a6 45%,var(--g-border));
+ background:linear-gradient(180deg,var(--g-surface-strong) 0%,var(--g-surface) 100%);
+ box-shadow:0 10px 24px -10px rgba(15,23,42,.3);
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+ animation:armoire-drawer-slide .2s cubic-bezier(.22,.82,.26,1);
+}
+.fit-style-composer-head{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+.fit-style-composer-preview{
+ display:grid;
+ place-items:center;
+ width:54px;
+ height:54px;
+ flex-shrink:0;
+ border-radius:14px;
+ background:var(--g-accent-soft);
+ border:1.5px solid var(--g-border);
+ overflow:hidden;
+}
+.fit-style-composer-preview canvas{
+ width:48px;
+ height:48px;
+ image-rendering:pixelated;
+}
+.fit-style-composer-label{
+ display:block;
+ font-size:11.5px;
+ font-weight:900;
+ color:var(--g-text-secondary);
+ margin-bottom:4px;
+ text-align:start;
+}
+.fit-style-composer-input{
+ width:100%;
+ min-height:40px;
+ padding:6px 12px;
+ border-radius:12px;
+ border:1.5px solid var(--g-border-strong);
+ background:var(--g-input-bg);
+ color:var(--g-text);
+ font-size:13px;
+ font-weight:800;
+ outline:none;
+}
+.fit-style-composer-input:focus{
+ border-color:#14b8a6;
+ box-shadow:0 0 0 3px rgba(20,184,166,.22);
+}
+.fit-style-composer-actions{
+ display:flex;
+ align-items:center;
+ gap:7px;
+}
+.fit-style-confirm-chat{
+ flex:1;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ min-height:40px;
+ padding:6px 12px;
+ border-radius:12px;
+ background:linear-gradient(180deg,#2dd4bf 0%,#0d9488 100%);
+ color:#fff;
+ font-size:12px;
+ font-weight:900;
+ border:1px solid rgba(255,255,255,.35);
+ box-shadow:0 3px 0 #0f766e;
+ cursor:pointer;
+}
+.fit-style-confirm-save{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ min-height:40px;
+ padding:6px 14px;
+ border-radius:12px;
+ background:var(--g-surface-muted);
+ color:var(--g-text);
+ font-size:12px;
+ font-weight:900;
+ border:1.5px solid var(--g-border-strong);
+ cursor:pointer;
+}
+.fit-style-cancel{
+ display:grid;
+ place-items:center;
+ width:40px;
+ height:40px;
+ border-radius:12px;
+ background:var(--g-surface-muted);
+ color:var(--g-text-muted);
+ border:1px solid var(--g-border);
+ cursor:pointer;
+}
+.fit-style-feedback{
+ margin:0;
+ padding:7px 12px;
+ border-radius:12px;
+ font-size:12px;
+ font-weight:800;
+ text-align:center;
+}
+.fit-style-feedback.is-success{
+ background:#dcfce7;
+ color:#166534;
+ border:1px solid #86efac;
+}
+.fit-style-feedback.is-error{
+ background:#fee2e2;
+ color:#991b1b;
+ border:1px solid #fca5a5;
+}
+.fit-style-gallery{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+}
+.fit-style-gallery-title{
+ font-size:12px;
+ font-weight:900;
+ color:var(--g-text-secondary);
+ text-align:start;
+ padding-inline:4px;
+}
+.fit-style-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(122px,1fr));
+ gap:8px;
+}
+.fit-style-card{
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+ padding:8px;
+ border-radius:16px;
+ background:var(--g-surface-strong);
+ border:1.5px solid var(--g-border);
+ box-shadow:0 3px 0 color-mix(in srgb,var(--g-border-strong) 40%,transparent);
+}
+.fit-style-card-wear{
+ display:grid;
+ place-items:center;
+ width:100%;
+ padding:0;
+ background:transparent;
+ border:none;
+ cursor:pointer;
+}
+.fit-style-thumb{
+ position:relative;
+ display:grid;
+ place-items:center;
+ width:100%;
+ height:72px;
+ border-radius:12px;
+ background:radial-gradient(circle at 50% 45%,var(--g-accent-soft),var(--g-surface-muted));
+ border:1px solid var(--g-border);
+ overflow:hidden;
+}
+.fit-style-thumb canvas{
+ width:62px;
+ height:62px;
+ image-rendering:pixelated;
+}
+.fit-style-color-dot{
+ position:absolute;
+ top:6px;
+ inset-inline-end:6px;
+ width:12px;
+ height:12px;
+ border-radius:999px;
+ border:2px solid #fff;
+ box-shadow:0 1px 3px rgba(0,0,0,.3);
+}
+.fit-style-card-name{
+ font-size:11.5px;
+ font-weight:900;
+ color:var(--g-text);
+ text-align:center;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+.fit-style-rename-row{
+ display:flex;
+ align-items:center;
+ gap:4px;
+}
+.fit-style-rename-input{
+ min-width:0;
+ flex:1;
+ height:28px;
+ padding:2px 6px;
+ border-radius:8px;
+ border:1.5px solid #14b8a6;
+ background:var(--g-input-bg);
+ color:var(--g-text);
+ font-size:11px;
+ font-weight:800;
+}
+.fit-style-card-actions{
+ display:flex;
+ align-items:center;
+ gap:4px;
+}
+.fit-style-chat-btn{
+ flex:1;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ min-height:30px;
+ padding:4px 8px;
+ border-radius:10px;
+ background:linear-gradient(180deg,#2dd4bf 0%,#0d9488 100%);
+ color:#fff;
+ font-size:11px;
+ font-weight:900;
+ border:none;
+ box-shadow:0 2px 0 #0f766e;
+ cursor:pointer;
+}
+.fit-style-mini-btn{
+ display:grid;
+ place-items:center;
+ width:30px;
+ height:30px;
+ flex-shrink:0;
+ border-radius:10px;
+ background:var(--g-surface-muted);
+ color:var(--g-text-secondary);
+ border:1px solid var(--g-border);
+ cursor:pointer;
+}
+.fit-style-mini-btn.is-ok{background:#16a34a;color:#fff;border-color:#15803d}
+.fit-style-mini-btn.is-danger{color:#dc2626}
+.fit-style-confirm-del{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:4px;
+ font-size:11px;
+ font-weight:800;
+ color:#dc2626;
+}
+.fit-style-del-yes,.fit-style-del-no{
+ min-height:26px;
+ padding:2px 8px;
+ border-radius:8px;
+ font-size:10.5px;
+ font-weight:900;
+ cursor:pointer;
+ border:none;
+}
+.fit-style-del-yes{background:#dc2626;color:#fff}
+.fit-style-del-no{background:var(--g-surface-muted);color:var(--g-text)}
+
+.fit-options,.fit-palette,.fit-actions,.fit-styles>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center}
+.fit-options,.fit-controls,.fit-actions{font-size:13px;font-weight:700;color:var(--g-text);text-align:center}
+.fit-options label,.fit-actions button,.fit-actions input,.fit-actions select{min-height:44px;padding:7px;align-content:center}
+.fit-actions button,.fit-actions input,.fit-actions select{background:var(--g-surface-muted);border:1px solid var(--g-border);border-radius:14px;cursor:pointer}
+.fit-controls .fit-card[aria-pressed=true]{outline:none;transform:none}
+.fit-card canvas,.fit-none{display:block;width:80px;height:80px;margin:0 auto;image-rendering:pixelated;pointer-events:none}
+.fit-none{font-size:38px}
+.fit-card[data-drag] canvas{opacity:.18}
+.fit-ghost{position:fixed;left:0;top:0;z-index:9999;width:86px;height:86px;pointer-events:none;image-rendering:pixelated;will-change:transform;filter:drop-shadow(0 16px 20px rgba(15,23,42,.42));transition:scale .12s cubic-bezier(.22,1.28,.46,1)}
+.fit-ghost[data-over="yes"]{scale:1.18;filter:drop-shadow(0 0 14px rgba(52,211,153,.9)) drop-shadow(0 12px 18px rgba(15,23,42,.35))}
+.fit-actions{margin-block:10px}
+.fit-actions input{width:76px}
+.fit-actions button:first-child{background:var(--g-cta-bg);color:var(--g-cta-text);padding-inline:16px}
+
+/* ============================================================================
+   Realistic Wooden Double-Door Game Wardrobe (zero text on the cabinet)
+   ============================================================================ */
+.armoire{
+ position:relative;
+ width:100%;
+ max-width:560px;
+ margin:6px auto 18px;
+ padding-inline:4px;
+ isolation:isolate;
+}
+
+/* Crown cornice molding */
+.armoire-cornice{
+ position:relative;
+ z-index:4;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ margin-inline:-2px;
+ pointer-events:none;
+}
+.armoire-cornice-cap{
+ display:block;
+ width:100%;
+ height:15px;
+ border-radius:7px 7px 3px 3px;
+ background:
+  linear-gradient(180deg,#8c5933 0%,#6f4222 44%,#4f2d16 100%);
+ box-shadow:
+  inset 0 2px 0 rgba(255,222,175,.38),
+  inset 0 -2px 3px rgba(24,11,4,.55),
+  0 4px 8px rgba(32,16,6,.32);
+}
+.armoire-cornice-lip{
+ display:block;
+ width:97.5%;
+ height:9px;
+ border-radius:0 0 3px 3px;
+ background:
+  repeating-linear-gradient(90deg,rgba(46,24,10,.16) 0 1px,transparent 1px 16px),
+  linear-gradient(180deg,#5b351b 0%,#784928 52%,#3f2311 100%);
+ box-shadow:
+  inset 0 1px 0 rgba(255,214,160,.25),
+  0 5px 10px -2px rgba(20,9,3,.58);
+}
+
+/* Main cabinet box framing the interior and doors */
+.armoire-body{
+ position:relative;
+ margin-inline:6px;
+ padding:12px 13px 13px;
+ border-radius:2px;
+ background:
+  repeating-linear-gradient(90deg,rgba(36,18,7,.22) 0 2px,rgba(255,214,164,.05) 2px 5px,transparent 5px 13px),
+  linear-gradient(90deg,#472814 0%,#7a4a2a 5%,#62391f 10%,#5c351c 90%,#7a4a2a 95%,#422411 100%);
+ box-shadow:
+  inset 0 0 0 1px rgba(255,220,168,.18),
+  inset 0 10px 14px -8px rgba(15,6,2,.78),
+  0 18px 28px -18px rgba(30,15,5,.75);
+ perspective:1150px;
+}
+
+/* Vintage brass clasp button to close the doors whenever open */
+.fit-controls .armoire-latch-btn{
+ position:absolute;
+ top:-17px;
+ left:50%;
+ z-index:20;
+ transform:translateX(-50%);
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ min-height:28px;
+ padding:3px 11px;
+ border:1.5px solid #533219;
+ border-radius:999px;
+ background:linear-gradient(180deg,#9b663c 0%,#673d20 100%);
+ color:#fff4dc;
+ box-shadow:inset 0 1px 0 rgba(255,228,180,.45),0 3px 8px rgba(24,10,3,.48);
+ cursor:pointer;
+ transition:transform .16s ease,filter .16s ease,opacity .2s ease;
+}
+.armoire[data-open="false"] .armoire-latch-btn{
+ opacity:0;
+ pointer-events:none;
+}
+.fit-controls .armoire-latch-btn::after{
+ content:"";
+ position:absolute;
+ inset:-9px -8px;
+}
+.fit-controls .armoire-latch-btn:hover{filter:brightness(1.1);transform:translateX(-50%) translateY(-1px)}
+.fit-controls .armoire-latch-btn:active{transform:translateX(-50%) scale(.96)}
+.fit-controls .armoire-latch-btn:focus-visible{outline:3px solid #f4d38f;outline-offset:2px}
+.armoire-latch-knob{
+ display:block;
+ width:14px;
+ height:6px;
+ border-radius:999px;
+ background:linear-gradient(180deg,#fae5aa 0%,#c99345 55%,#7b4d1c 100%);
+ box-shadow:0 1px 2px rgba(20,9,2,.65);
+}
+.armoire-latch-label{
+ font-size:10.5px;
+ font-weight:900;
+ line-height:1.1;
+ white-space:nowrap;
+ text-shadow:0 1px 2px rgba(20,9,2,.7);
+}
+
+/* Warm lit interior cedar/beadboard bay */
+.armoire-interior{
+ position:relative;
+ z-index:1;
+ overflow:hidden;
+ border-radius:4px;
+ min-height:290px;
+ background:
+  /* Side depth shading */
+  linear-gradient(90deg,rgba(15,7,3,.68) 0%,rgba(26,13,6,.18) 14%,transparent 28%,transparent 72%,rgba(26,13,6,.18) 86%,rgba(15,7,3,.68) 100%),
+  /* Top ceiling shadow & soft warm falloff */
+  linear-gradient(180deg,rgba(12,5,2,.76) 0%,rgba(34,18,9,.12) 18%,transparent 52%,rgba(14,7,3,.52) 100%),
+  /* Subtle vertical beadboard back planks */
+  repeating-linear-gradient(90deg,rgba(22,10,4,.36) 0 1.5px,rgba(255,212,158,.06) 1.5px 3px,rgba(92,55,30,.12) 3px 34px),
+  linear-gradient(180deg,#52311d 0%,#633b22 45%,#492b18 100%);
+ box-shadow:
+  inset 0 10px 22px rgba(10,4,1,.68),
+  inset 12px 0 18px -8px rgba(12,5,2,.72),
+  inset -12px 0 18px -8px rgba(12,5,2,.72),
+  inset 0 -10px 18px rgba(10,4,1,.58),
+  0 0 0 1px rgba(255,214,160,.14);
+}
+
+/* Ceiling LED puck lights illuminating the hanging clothes */
+.armoire-lights{
+ position:absolute;
+ top:0;
+ inset-inline:0;
+ z-index:2;
+ display:flex;
+ justify-content:space-around;
+ height:120px;
+ pointer-events:none;
+}
+.armoire-lights i{
+ position:relative;
+ display:block;
+ width:44%;
+ height:100%;
+ background:radial-gradient(ellipse 68% 85% at 50% 0%,rgba(255,232,175,.34) 0%,rgba(255,210,130,.11) 46%,transparent 78%);
+ opacity:0;
+ transition:opacity .45s ease .12s;
+}
+.armoire-lights i::before{
+ content:"";
+ position:absolute;
+ top:2px;
+ left:50%;
+ transform:translateX(-50%);
+ width:30px;
+ height:6px;
+ border-radius:0 0 8px 8px;
+ background:radial-gradient(ellipse at 50% 0%,#fff9e2 0%,#ffdb8e 58%,#b97f36 100%);
+ box-shadow:0 3px 14px 3px rgba(255,218,136,.52);
+}
+.armoire[data-open="true"] .armoire-lights i{opacity:1}
+
+/* Subtle bottom wooden shelf inside the closet */
+.armoire-floor-shadow{
+ position:relative;
+ z-index:2;
+ height:14px;
+ margin-top:-2px;
+ background:
+  linear-gradient(180deg,#6e4326 0%,#4b2c17 60%,#2c180c 100%);
+ box-shadow:
+  inset 0 1px 0 rgba(255,214,158,.28),
+  0 -8px 18px rgba(15,6,2,.4);
+ pointer-events:none;
+}
+
+/* Multi-tier hanging rails — each row has a full-width brushed brass rod bolted to both inner walls */
+.armoire-rail{
+ position:relative;
+ z-index:3;
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+ padding:16px 0 10px;
+ opacity:0;
+ transform:scale(.985);
+ transition:opacity .28s ease,transform .32s cubic-bezier(.22,.82,.26,1);
+}
+.armoire[data-open="true"] .armoire-rail{
+ opacity:1;
+ transform:scale(1);
+ transition-delay:.12s;
+}
+.armoire-rod-row{
+ position:relative;
+}
+.armoire-rod{
+ position:absolute;
+ top:15px;
+ left:0;
+ right:0;
+ z-index:0;
+ height:8px;
+ background:linear-gradient(180deg,#4c2c12 0%,#d7ab66 24%,#fae6b0 46%,#9f6f2e 78%,#3f230e 100%);
+ box-shadow:0 4px 8px rgba(10,4,1,.62);
+ pointer-events:none;
+}
+.armoire-rod i{
+ position:absolute;
+ top:50%;
+ width:9px;
+ height:20px;
+ transform:translateY(-50%);
+ border-radius:2px;
+ background:linear-gradient(180deg,#5b3515 0%,#e9c379 34%,#b07b32 72%,#4f2e12 100%);
+ box-shadow:0 2px 5px rgba(10,4,1,.65);
+}
+.armoire-rod i:first-child{left:0;border-radius:0 3px 3px 0}
+.armoire-rod i:last-child{right:0;border-radius:3px 0 0 3px}
+.armoire-rod-items{
+ position:relative;
+ z-index:1;
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ padding-inline:10px;
+}
+
+/* Each hanging garment slot — NO card background box! */
+.fit-controls .fit-card{
+ position:relative;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:flex-start;
+ min-width:0;
+ min-height:112px;
+ width:100%;
+ padding:8px 2px 4px;
+ border:0;
+ border-radius:10px;
+ background:transparent;
+ box-shadow:none;
+ cursor:grab;
+ touch-action:none;
+ user-select:none;
+ -webkit-user-select:none;
+ -webkit-touch-callout:none;
+ transition:filter .18s ease;
+}
+.fit-controls .fit-card:active{cursor:grabbing}
+
+/* Subtle inner vertical wall bevels */
+.armoire-interior::before,.armoire-interior::after{
+ content:"";
+ position:absolute;
+ top:0;
+ bottom:12px;
+ width:6px;
+ z-index:4;
+ pointer-events:none;
+ background:linear-gradient(180deg,rgba(255,220,165,.12),rgba(0,0,0,.35));
+}
+.armoire-interior::before{left:0;border-right:1px solid rgba(12,5,2,.45)}
+.armoire-interior::after{right:0;border-left:1px solid rgba(12,5,2,.45)}
+
+/* Soft golden spotlight aura on hover / focus / equipped */
+.fit-controls .fit-card::after{
+ content:"";
+ position:absolute;
+ inset:18px 4px 2px;
+ border-radius:50% 50% 18px 18px;
+ background:radial-gradient(ellipse at 50% 42%,rgba(255,232,175,.34) 0%,rgba(255,212,126,.11) 52%,transparent 76%);
+ opacity:0;
+ z-index:1;
+ pointer-events:none;
+ transition:opacity .2s ease;
+}
+.fit-controls .fit-card:hover::after,
+.fit-controls .fit-card:focus-visible::after{opacity:.85}
+.fit-controls .fit-card[aria-pressed=true]::after{
+ opacity:1;
+ background:radial-gradient(ellipse at 50% 44%,rgba(116,240,180,.36) 0%,rgba(255,230,160,.18) 50%,transparent 76%);
+}
+.fit-controls .fit-card:focus-visible{
+ outline:2px solid #f7d996;
+ outline-offset:-2px;
+}
+
+/* Hanging assembly pivots right from the brass rod */
+.fit-hanging-item{
+ position:relative;
+ z-index:2;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ width:100%;
+ padding-top:16px;
+ transform-origin:50% 5px;
+ animation:fit-hanger-sway 5.4s ease-in-out infinite;
+ transition:transform .22s cubic-bezier(.22,.82,.26,1);
+}
+.fit-card:nth-child(2n) .fit-hanging-item{animation-delay:-1.7s}
+.fit-card:nth-child(3n) .fit-hanging-item{animation-delay:-3.2s}
+.fit-card:hover .fit-hanging-item,
+.fit-card:focus-visible .fit-hanging-item{
+ animation-play-state:paused;
+ transform:translateY(-2px) rotate(-3.5deg) scale(1.06);
+}
+.fit-card:active .fit-hanging-item{
+ transform:scale(.95);
+}
+
+/* Wooden hanger with brass hook wrapping cleanly over the rod */
+.fit-hanger{
+ position:absolute;
+ top:-1px;
+ left:50%;
+ z-index:2;
+ width:46px;
+ height:30px;
+ transform:translateX(-50%);
+ pointer-events:none;
+ filter:drop-shadow(0 2px 3px rgba(10,4,1,.58));
+}
+.fit-hanger svg{display:block;width:100%;height:100%}
+
+/* Pixel-art garment hangs directly in the air against the dark wood */
+.fit-garment{
+ position:relative;
+ z-index:3;
+ display:grid;
+ place-items:center;
+ width:78px;
+ height:78px;
+ margin-top:-2px;
+ background:transparent;
+ filter:drop-shadow(0 8px 9px rgba(12,5,2,.62));
+}
+.fit-garment canvas{
+ width:76px;
+ height:76px;
+ image-rendering:pixelated;
+}
+
+/* Empty hanger spacer for "بدون لباس" (no text or ∅ glyph) */
+.fit-empty-slot{
+ display:block;
+ width:56px;
+ height:56px;
+ margin-top:10px;
+ border-radius:12px;
+ border:1.5px dashed rgba(240,204,150,.32);
+ background:radial-gradient(circle at 50% 35%,rgba(255,222,165,.08),transparent 72%);
+}
+.fit-card:hover .fit-empty-slot,
+.fit-card[aria-pressed=true] .fit-empty-slot{
+ border-color:rgba(165,243,205,.62);
+}
+
+/* Small game-style equipped checkmark medallion (no text) */
+.fit-equipped-mark{
+ position:absolute;
+ top:20px;
+ inset-inline-end:calc(50% - 34px);
+ z-index:5;
+ display:grid;
+ place-items:center;
+ width:22px;
+ height:22px;
+ border-radius:999px;
+ color:#0e3326;
+ background:linear-gradient(145deg,#9ef7c8,#32cf91);
+ border:2px solid #fff7e6;
+ box-shadow:0 3px 8px rgba(10,4,1,.55);
+}
+.fit-equipped-mark svg{width:13px;height:13px;display:block}
+
+/* ============================================================================
+   3D Swinging Double Wooden Doors
+   ============================================================================ */
+.armoire-doors{
+ position:absolute;
+ inset:12px 13px 13px;
+ z-index:10;
+ display:flex;
+ pointer-events:none;
+ transform-style:preserve-3d;
+}
+.fit-controls .armoire-door{
+ position:relative;
+ flex:1 1 50%;
+ height:100%;
+ padding:0;
+ min-height:0;
+ border:2px solid #492914;
+ border-radius:3px;
+ pointer-events:auto;
+ cursor:pointer;
+ backface-visibility:hidden;
+ transform-style:preserve-3d;
+ background:
+  /* Soft satin varnish sheen */
+  linear-gradient(135deg,rgba(255,235,200,.14) 0%,transparent 42%,rgba(28,13,4,.18) 100%),
+  /* Realistic warm oak/walnut wood grain */
+  repeating-linear-gradient(90deg,rgba(62,33,14,.14) 0 2px,rgba(255,220,170,.05) 2px 5px,transparent 5px 15px,rgba(54,28,11,.1) 15px 17px),
+  repeating-linear-gradient(180deg,transparent 0 24px,rgba(56,30,13,.07) 25px 27px,transparent 28px 54px),
+  linear-gradient(180deg,#c48c55 0%,#ad743f 48%,#9a6334 100%);
+ box-shadow:
+  inset 0 2px 0 rgba(255,228,184,.42),
+  inset 0 -3px 0 rgba(48,25,10,.45),
+  0 8px 20px rgba(15,6,2,.45);
+ transition:
+  transform .56s cubic-bezier(.22,.82,.26,1),
+  opacity .26s ease .34s,
+  box-shadow .35s ease;
+}
+.armoire-door-left{
+ transform-origin:0% 50%;
+ border-right-width:1.5px;
+ box-shadow:
+  inset -4px 0 8px -4px rgba(24,11,4,.58),
+  inset 2px 0 0 rgba(255,225,178,.28),
+  inset 0 2px 0 rgba(255,228,184,.42);
+}
+.armoire-door-right{
+ transform-origin:100% 50%;
+ border-left-width:1.5px;
+ box-shadow:
+  inset 4px 0 8px -4px rgba(24,11,4,.58),
+  inset -2px 0 0 rgba(255,225,178,.22),
+  inset 0 2px 0 rgba(255,228,184,.42);
+}
+.fit-controls .armoire-door:hover{
+ filter:brightness(1.04);
+}
+.fit-controls .armoire-door:focus-visible{
+ outline:3px solid #f7d996;
+ outline-offset:-4px;
+}
+
+/* Open state: smooth 3D swing outward, then gracefully clear so every garment is fully reachable */
+.armoire[data-open="true"] .armoire-door-left{
+ transform:rotateY(-106deg);
+ opacity:0;
+ pointer-events:none;
+}
+.armoire[data-open="true"] .armoire-door-right{
+ transform:rotateY(106deg);
+ opacity:0;
+ pointer-events:none;
+}
+/* Closed state: doors snap shut quickly with solid presence */
+.armoire[data-open="false"] .armoire-door{
+ transition:
+  transform .5s cubic-bezier(.24,.8,.28,1),
+  opacity .14s ease 0s,
+  box-shadow .35s ease;
+}
+
+/* Shaker beveled raised door panels */
+.armoire-panel{
+ position:absolute;
+ inset-inline:14%;
+ border-radius:4px;
+ border:2px solid rgba(72,39,17,.52);
+ background:
+  linear-gradient(155deg,rgba(255,228,180,.12),rgba(42,20,7,.16)),
+  repeating-linear-gradient(90deg,rgba(62,32,12,.11) 0 2px,transparent 2px 12px),
+  linear-gradient(180deg,#b77f4a 0%,#a26b39 100%);
+ box-shadow:
+  inset 3px 3px 7px rgba(48,24,9,.36),
+  inset -2px -2px 5px rgba(255,226,180,.28),
+  0 1px 0 rgba(255,226,182,.32);
+ pointer-events:none;
+}
+.armoire-panel-top{top:9%;bottom:49%}
+.armoire-panel-bottom{top:56%;bottom:9%}
+
+/* Antique brass barrel hinges */
+.armoire-hinge{
+ position:absolute;
+ width:7px;
+ height:24px;
+ border-radius:2px;
+ background:linear-gradient(180deg,#7c4e1c 0%,#e9c379 25%,#a97530 55%,#f6dfa2 80%,#6a4116 100%);
+ box-shadow:0 1px 3px rgba(20,9,3,.55);
+ pointer-events:none;
+}
+.armoire-door-left .armoire-hinge{left:-3px}
+.armoire-door-right .armoire-hinge{right:-3px}
+.armoire-hinge-top{top:14%}
+.armoire-hinge-bottom{bottom:14%}
+
+/* Turned antique brass doorknobs */
+.armoire-knob{
+ position:absolute;
+ top:48%;
+ width:18px;
+ height:18px;
+ transform:translateY(-50%);
+ border-radius:50%;
+ background:radial-gradient(circle at 35% 32%,#fff2c2 0%,#e0b15e 40%,#9a6623 80%,#5a3710 100%);
+ box-shadow:
+  0 0 0 3px rgba(68,37,15,.48),
+  0 4px 7px rgba(18,8,2,.56);
+ pointer-events:none;
+}
+.armoire-door-left .armoire-knob{right:11px}
+.armoire-door-right .armoire-knob{left:11px}
+
+/* Ornamental brass keyhole escutcheon */
+.armoire-keyhole{
+ position:absolute;
+ top:calc(48% + 22px);
+ left:14px;
+ width:12px;
+ height:19px;
+ border-radius:6px 6px 5px 5px;
+ background:linear-gradient(180deg,#f0ce86 0%,#b88236 55%,#7c4f1d 100%);
+ box-shadow:0 1px 3px rgba(18,8,2,.5),inset 0 1px 0 rgba(255,244,210,.5);
+ pointer-events:none;
+}
+.armoire-keyhole::after{
+ content:"";
+ position:absolute;
+ top:5px;
+ left:50%;
+ transform:translateX(-50%);
+ width:4px;
+ height:9px;
+ border-radius:2px 2px 1px 1px;
+ background:radial-gradient(circle at 50% 25%,#1b0c04 0 2.5px,transparent 2.6px),linear-gradient(180deg,transparent 0 4px,#1b0c04 4px 100%);
+}
+
+/* Compact closed upper cabinet silhouette when one of the 3 bottom drawers is pulled open */
+.armoire-body{
+ transition:max-height .34s cubic-bezier(.22,.82,.26,1);
+}
+.armoire[data-drawer-open="true"] .armoire-interior{
+ min-height:0;
+ height:84px;
+}
+.armoire[data-drawer-open="true"] .armoire-rail{
+ display:none;
+}
+.armoire[data-drawer-open="true"] .armoire-panel-bottom{
+ opacity:0;
+}
+.armoire[data-drawer-open="true"] .armoire-panel-top{
+ top:16%;
+ bottom:16%;
+}
+.armoire[data-drawer-open="true"] .armoire-knob{
+ top:50%;
+ width:14px;
+ height:14px;
+}
+.armoire[data-drawer-open="true"] .armoire-keyhole{
+ display:none;
+}
+.armoire[data-drawer-open="true"] .armoire-hinge-bottom{
+ display:none;
+}
+.armoire[data-drawer-open="true"] .armoire-hinge-top{
+ top:50%;
+ transform:translateY(-50%);
+ height:18px;
+}
+.armoire[data-drawer-open="true"] .armoire-door:hover{
+ filter:brightness(1.06);
+}
+
+/* Three interactive wooden drawers */
+.armoire-base{
+ position:relative;
+ z-index:4;
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:6px;
+ margin-inline:4px;
+ padding:7px 8px 8px;
+ border-radius:0 0 6px 6px;
+ background:
+  linear-gradient(180deg,#472612 0%,#683d20 26%,#593218 82%,#3a1f0e 100%);
+ box-shadow:
+  inset 0 2px 0 rgba(255,214,158,.24),
+  inset 0 -2px 3px rgba(18,8,2,.55),
+  0 10px 16px -8px rgba(20,9,3,.65);
+}
+.armoire[data-drawer-open="true"] .armoire-base{
+ border-radius:0;
+ padding-bottom:6px;
+}
+.fit-controls .armoire-drawer-btn{
+ position:relative;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ min-width:0;
+ min-height:64px;
+ padding:8px 4px 7px;
+ border-radius:5px;
+ border:1.5px solid #3f2210;
+ background:
+  linear-gradient(180deg,rgba(255,232,192,.14) 0%,transparent 35%,rgba(30,14,4,.16) 100%),
+  repeating-linear-gradient(90deg,rgba(60,30,12,.11) 0 2px,transparent 2px 14px),
+  linear-gradient(180deg,#c58d56 0%,#a76f3b 58%,#966031 100%);
+ box-shadow:
+  inset 0 1px 0 rgba(255,228,184,.42),
+  inset 0 -2px 4px rgba(42,20,7,.38),
+  0 2px 4px rgba(15,6,2,.44);
+ cursor:pointer;
+ transition:transform .18s cubic-bezier(.22,.82,.26,1),box-shadow .18s ease,filter .18s ease,border-color .18s ease;
+}
+.fit-controls .armoire-drawer-btn:hover{
+ filter:brightness(1.06);
+ transform:translateY(-1px);
+}
+.fit-controls .armoire-drawer-btn:active{
+ transform:scale(.97);
+}
+.fit-controls .armoire-drawer-btn:focus-visible{
+ outline:2.5px solid #f7d996;
+ outline-offset:1px;
+}
+.fit-controls .armoire-drawer-btn[data-active="true"]{
+ transform:translateY(2px);
+ border-color:#f0ce86;
+ background:
+  linear-gradient(180deg,rgba(255,238,200,.24) 0%,transparent 48%,rgba(38,18,6,.12) 100%),
+  repeating-linear-gradient(90deg,rgba(60,30,12,.1) 0 2px,transparent 2px 14px),
+  linear-gradient(180deg,#d39b62 0%,#b47b45 100%);
+ box-shadow:
+  inset 0 1px 0 rgba(255,244,212,.58),
+  0 0 0 1.5px rgba(240,206,134,.5),
+  0 5px 12px rgba(18,8,2,.45);
+ z-index:2;
+}
+.fit-controls .armoire-drawer-btn[data-active="true"]::after{
+ content:"";
+ position:absolute;
+ bottom:-8px;
+ left:50%;
+ width:12px;
+ height:12px;
+ transform:translateX(-50%) rotate(45deg);
+ background:#593218;
+ border-inline-start:1px solid rgba(240,206,134,.35);
+ border-top:1px solid rgba(240,206,134,.35);
+ pointer-events:none;
+}
+.armoire-drawer-pull{
+ display:block;
+ width:30px;
+ height:11px;
+ border-radius:4px 4px 12px 12px;
+ background:linear-gradient(180deg,#5b3515 0%,#9a6828 28%,#f1cf88 62%,#8e5d20 100%);
+ box-shadow:0 2px 4px rgba(20,9,2,.55),inset 0 1px 0 rgba(255,246,214,.45);
+ transition:transform .18s ease,filter .18s ease;
+}
+.armoire-drawer-btn[data-active="true"] .armoire-drawer-pull{
+ filter:brightness(1.12);
+ transform:scale(1.06);
+}
+/* Vintage recessed brass-rimmed label plate on each drawer */
+.armoire-drawer-tag{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ max-width:100%;
+ padding:2px 6px;
+ border-radius:4px;
+ border:1px solid rgba(72,39,17,.45);
+ background:linear-gradient(180deg,#fff6e4 0%,#f0dcb8 100%);
+ color:#3c2312;
+ font-size:10.5px;
+ font-weight:900;
+ line-height:1.2;
+ white-space:nowrap;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 1px 2px rgba(22,10,3,.34);
+}
+.armoire-drawer-tag svg{
+ flex-shrink:0;
+ color:#6e4220;
+}
+.armoire-drawer-btn[data-active="true"] .armoire-drawer-tag{
+ background:linear-gradient(180deg,#fffdf5 0%,#f6e6be 100%);
+ border-color:#8a5a2b;
+ color:#2b1609;
+}
+
+/* Pulled-open wooden drawer tray — each drawer has its own cozy game-world lining */
+.armoire-drawer-tray{
+ position:relative;
+ z-index:3;
+ margin-inline:4px;
+ padding:7px;
+ border-radius:0 0 12px 12px;
+ border:1.5px solid #3a1e0d;
+ border-top:3px solid #2e1709;
+ background:
+  linear-gradient(180deg,#4c2a14 0%,#683d20 100%);
+ box-shadow:
+  inset 0 6px 12px -6px rgba(10,4,1,.68),
+  0 14px 24px -12px rgba(20,9,3,.7);
+ animation:armoire-drawer-slide .24s cubic-bezier(.22,.82,.26,1) both;
+ transform-origin:top center;
+}
+.armoire-drawer-tray-inner{
+ border-radius:7px;
+ padding:10px;
+ border:1px solid rgba(255,220,165,.14);
+ box-shadow:inset 0 5px 14px -4px rgba(8,4,1,.58);
+}
+
+/* ---------- 1) ACCESSORY DRAWER: Emerald Velvet Treasure Tray ---------- */
+.armoire-drawer-tray[data-drawer="accessory"] .armoire-drawer-tray-inner{
+ background:
+  radial-gradient(rgba(255,244,200,.06) 1px,transparent 1px) 0 0/8px 8px,
+  radial-gradient(ellipse at 50% 0%,rgba(94,234,191,.16),transparent 70%),
+  linear-gradient(180deg,#1a4d41 0%,#143d34 100%);
+}
+.game-cubby-slot{
+ border-radius:14px;
+ border:1.5px solid rgba(11,34,29,.65);
+ background:
+  radial-gradient(ellipse at 50% 35%,rgba(255,248,220,.08),transparent 72%),
+  linear-gradient(180deg,#0f332c 0%,#16463b 100%);
+ box-shadow:
+  inset 0 4px 10px rgba(4,18,15,.6),
+  inset 0 -1px 0 rgba(167,243,208,.18),
+  0 1px 0 rgba(255,235,190,.08);
+ color:#fff8e8;
+ cursor:pointer;
+ transition:transform .16s cubic-bezier(.22,.82,.26,1),box-shadow .18s ease,border-color .18s ease;
+}
+.game-cubby-slot:hover{
+ border-color:rgba(250,214,132,.6);
+ transform:translateY(-2px);
+ box-shadow:
+  inset 0 3px 8px rgba(4,18,15,.45),
+  0 6px 14px -4px rgba(6,22,18,.65),
+  0 0 0 1px rgba(250,214,132,.26);
+}
+.game-cubby-slot:active{transform:scale(.94)}
+.game-cubby-slot:focus-visible{outline:2.5px solid #f7d996;outline-offset:1px}
+.game-cubby-slot[aria-pressed="true"]{
+ border-color:#f6cf77;
+ background:
+  radial-gradient(ellipse at 50% 36%,rgba(254,240,138,.26) 0%,rgba(52,211,153,.18) 54%,transparent 80%),
+  linear-gradient(180deg,#1d5f4e 0%,#184d40 100%);
+ box-shadow:
+  inset 0 1px 0 rgba(255,246,204,.55),
+  0 0 0 2px rgba(246,207,119,.4),
+  0 8px 16px -6px rgba(5,20,16,.72);
+ transform:translateY(-2px);
+}
+.game-cubby-slot .wardrobe-icon{
+ display:grid;
+ place-items:center;
+ width:48px;
+ height:48px;
+ background:transparent;
+ border-radius:0;
+ box-shadow:none;
+ filter:drop-shadow(0 5px 6px rgba(4,18,14,.58));
+ transition:transform .2s cubic-bezier(.22,.82,.26,1);
+}
+.game-cubby-slot .wardrobe-icon svg{width:46px;height:46px}
+.game-cubby-slot:hover .wardrobe-icon{transform:translateY(-2px) rotate(-5deg) scale(1.06)}
+.game-cubby-slot[aria-pressed="true"] .wardrobe-icon{transform:translateY(-1px) scale(1.08)}
+.game-cubby-label{
+ font-size:10.5px;
+ font-weight:800;
+ line-height:1.25;
+ color:#fff8e8;
+ text-shadow:0 1px 2px rgba(4,16,13,.85);
+}
+/* Tools bar inside the velvet accessory drawer */
+.armoire-drawer-tray[data-drawer="accessory"] .fit-actions{
+ margin:0 0 4px;
+ padding:6px;
+ border-radius:12px;
+ background:rgba(8,28,24,.48);
+ border:1px solid rgba(167,243,208,.18);
+}
+.armoire-drawer-tray[data-drawer="accessory"] .fit-actions button{
+ min-height:36px;
+ padding:5px 11px;
+ border-radius:10px;
+ border:1.5px solid #e7c06e;
+ background:linear-gradient(180deg,#f9e1a0 0%,#dca94a 100%);
+ color:#3c220c;
+ font-size:11px;
+ font-weight:900;
+ box-shadow:0 3px 0 #7b4e18,0 5px 10px rgba(6,22,18,.4);
+}
+.armoire-drawer-tray[data-drawer="accessory"] .fit-actions button:active{
+ transform:translateY(2px);
+ box-shadow:0 1px 0 #7b4e18;
+}
+.armoire-drawer-tray[data-drawer="accessory"] .fit-actions output{
+ width:100%;
+ padding:7px 10px;
+ border-radius:10px;
+ background:#fff8ea;
+ color:#2b1c10;
+ font-size:11.5px;
+ font-weight:800;
+ border:1.5px solid #cfa055;
+ box-shadow:inset 0 2px 4px rgba(56,34,14,.14);
+}
+.armoire-drawer-tray[data-drawer="accessory"] .fit-actions input,
+.armoire-drawer-tray[data-drawer="accessory"] .fit-actions select{
+ min-height:34px;
+ background:#fff;
+ color:#2b1c10;
+ border-color:#c29855;
+}
+
+/* Shared golden/emerald game coin checkmark */
+.game-coin-check{
+ position:absolute;
+ top:5px;
+ inset-inline-start:5px;
+ z-index:4;
+ display:grid;
+ place-items:center;
+ width:20px;
+ height:20px;
+ border-radius:999px;
+ background:linear-gradient(145deg,#fde047,#f59e0b);
+ color:#451a03;
+ border:1.5px solid #fffbeb;
+ box-shadow:0 2px 6px rgba(15,8,2,.45);
+}
+
+/* ---------- 2) MOTION DRAWER: Tropical Arcade Sticker Deck ---------- */
+.armoire-drawer-tray[data-drawer="motion"] .armoire-drawer-tray-inner{
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(53,214,200,.14),transparent 62%),
+  radial-gradient(rgba(153,246,228,.08) 1px,transparent 1px) 0 0 / 16px 16px,
+  linear-gradient(180deg,#11373d 0%,#0d292f 100%);
+}
+.game-arcade-unit{
+ display:flex;
+ flex-direction:column;
+ gap:5px;
+ padding:5px;
+ border-radius:16px;
+ background:rgba(4,24,28,.55);
+ border:1px solid rgba(110,231,223,.18);
+ box-shadow:inset 0 2px 6px rgba(2,14,17,.6);
+}
+.game-arcade-unit.fit-tone-0{--kc-top:#2dd4bf;--kc-mid:#0d9488;--kc-bot:#0f766e;--kc-ink:#042f2e;--kc-label:#ffffff;--kc-shadow:0 1px 2px #042f2e}
+.game-arcade-unit.fit-tone-1{--kc-top:#ffd166;--kc-mid:#f59e0b;--kc-bot:#b45309;--kc-ink:#451a03;--kc-label:#3c1903;--kc-shadow:0 1px 0 rgba(255,255,255,.45)}
+.game-arcade-unit.fit-tone-2{--kc-top:#ff7e95;--kc-mid:#f43f5e;--kc-bot:#be123c;--kc-ink:#4c0519;--kc-label:#ffffff;--kc-shadow:0 1px 2px #4c0519}
+.game-arcade-unit.fit-tone-3{--kc-top:#4ade80;--kc-mid:#16a34a;--kc-bot:#15803d;--kc-ink:#052e16;--kc-label:#ffffff;--kc-shadow:0 1px 2px #052e16}
+.game-arcade-unit.fit-tone-4{--kc-top:#c084fc;--kc-mid:#9333ea;--kc-bot:#6b21a8;--kc-ink:#2e1065;--kc-label:#ffffff;--kc-shadow:0 1px 2px #2e1065}
+
+.game-keycap{
+ position:relative;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ min-height:82px;
+ width:100%;
+ padding:8px 6px 7px;
+ border-radius:13px;
+ border:1.5px solid rgba(255,255,255,.42);
+ background:
+  linear-gradient(180deg,rgba(255,255,255,.32) 0%,transparent 48%),
+  linear-gradient(180deg,var(--kc-top) 0%,var(--kc-mid) 100%);
+ box-shadow:
+  inset 0 2px 0 rgba(255,255,255,.58),
+  0 4px 0 var(--kc-bot),
+  0 7px 14px rgba(2,16,20,.45);
+ color:var(--kc-label);
+ cursor:pointer;
+ transition:transform .12s cubic-bezier(.22,.82,.26,1),box-shadow .12s ease,filter .15s ease;
+}
+.game-keycap:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.game-keycap:hover .motion-sticker-icon svg{transform:scale(1.1) rotate(-4deg)}
+.game-keycap:active,
+.game-keycap[aria-pressed="true"]{
+ transform:translateY(3px);
+ box-shadow:
+  inset 0 2px 4px rgba(0,0,0,.22),
+  0 1px 0 var(--kc-bot),
+  0 0 16px color-mix(in srgb,var(--kc-top) 72%,transparent);
+}
+.game-keycap:focus-visible{outline:2.5px solid #fef08a;outline-offset:2px}
+.game-keycap-icon{
+ position:relative;
+ display:grid;
+ place-items:center;
+ width:44px;
+ height:44px;
+ border-radius:14px;
+ background:radial-gradient(circle at 30% 24%,#ffffff 0%,rgba(255,255,255,.82) 100%);
+ border:1.5px solid rgba(255,255,255,.9);
+ box-shadow:inset 0 1px 0 #fff,0 3px 7px rgba(4,22,26,.24);
+}
+.motion-sticker-icon{
+ display:grid;
+ place-items:center;
+ width:40px;
+ height:40px;
+}
+.motion-sticker-icon svg{
+ width:38px;
+ height:38px;
+ filter:drop-shadow(0 2px 2px rgba(4,20,24,.18));
+ transition:transform .18s cubic-bezier(.22,1.28,.46,1);
+}
+.game-keycap-icon.is-playing .motion-sticker-icon svg{animation:fit-motion-rock .46s ease-in-out infinite alternate}
+.game-keycap-label{
+ font-size:11.5px;
+ font-weight:900;
+ line-height:1.2;
+ color:var(--kc-label);
+ text-shadow:var(--kc-shadow);
+}
+/* Live mini equalizer bars when animation is playing */
+.game-eq-bars{
+ position:absolute;
+ bottom:-4px;
+ inset-inline-end:-5px;
+ display:flex;
+ align-items:flex-end;
+ gap:1.5px;
+ height:14px;
+ padding:2px 3px;
+ border-radius:5px;
+ background:var(--kc-ink);
+ border:1px solid #fff;
+}
+.game-eq-bars i{
+ display:block;
+ width:2.5px;
+ height:8px;
+ border-radius:2px;
+ background:#fde047;
+ animation:game-eq-bounce .55s ease-in-out infinite alternate;
+}
+.game-eq-bars i:nth-child(2){animation-delay:-.18s;height:10px}
+.game-eq-bars i:nth-child(3){animation-delay:-.34s;height:6px}
+@keyframes game-eq-bounce{
+ from{transform:scaleY(.35)}
+ to{transform:scaleY(1)}
+}
+
+/* Integrated mini arcade LED toggle switch */
+.game-led-switch{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ width:100%;
+ min-height:32px;
+ padding:4px 8px;
+ border-radius:9px;
+ border:1px solid rgba(110,231,223,.2);
+ background:#0d262b;
+ color:rgba(224,250,247,.78);
+ font-size:10.5px;
+ font-weight:800;
+ cursor:pointer;
+ transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+.game-led-switch:hover{background:#14373e;color:#f0fdfa}
+.game-led-switch:focus-visible{outline:2px solid #f7d996;outline-offset:1px}
+.game-led-dot{
+ display:block;
+ width:8px;
+ height:8px;
+ border-radius:999px;
+ background:#365860;
+ box-shadow:inset 0 1px 2px rgba(0,0,0,.6);
+ transition:background .16s ease,box-shadow .16s ease;
+}
+.game-led-switch[aria-pressed="true"]{
+ background:#103a2d;
+ border-color:rgba(110,231,183,.55);
+ color:#bbf7d0;
+}
+.game-led-switch[aria-pressed="true"] .game-led-dot{
+ background:#4ade80;
+ box-shadow:0 0 8px rgba(74,222,128,.9);
+}
+
+/* ---------- 3) VIBE DRAWER: Collectible Mood Emblems & Wooden Nameplate ---------- */
+.armoire-drawer-tray[data-drawer="vibe"] .armoire-drawer-tray-inner{
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(255,209,102,.18),transparent 60%),
+  radial-gradient(rgba(167,243,208,.08) 1px,transparent 1px) 0 0 / 18px 18px,
+  linear-gradient(180deg,#133a40 0%,#172c3c 100%);
+}
+.game-mood-charm{
+ min-height:104px;
+ border-radius:16px;
+ border:1.5px solid color-mix(in srgb,var(--mood-color) 46%,rgba(255,255,255,.35));
+ background:
+  radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--mood-color) 24%,transparent),transparent 72%),
+  linear-gradient(180deg,#fffdf8 0%,#f2f8f7 100%);
+ box-shadow:
+  inset 0 2px 0 rgba(255,255,255,.92),
+  0 4px 0 color-mix(in srgb,var(--mood-color) 66%,#0f2730),
+  0 8px 15px rgba(4,18,24,.45);
+ color:#1f2e33;
+ cursor:pointer;
+ transition:transform .16s cubic-bezier(.22,.82,.26,1),box-shadow .16s ease,border-color .16s ease;
+}
+.game-mood-charm:hover{
+ transform:translateY(-2px);
+ border-color:var(--mood-color);
+}
+.game-mood-charm:hover .vibe-sticker-icon svg{transform:scale(1.1) rotate(4deg)}
+.game-mood-charm:active{
+ transform:translateY(3px);
+ box-shadow:0 1px 0 color-mix(in srgb,var(--mood-color) 66%,#0f2730);
+}
+.game-mood-charm:focus-visible{outline:2.5px solid #fde047;outline-offset:2px}
+.game-mood-charm[data-selected="true"]{
+ border-color:var(--mood-color);
+ border-width:2px;
+ background:
+  radial-gradient(ellipse at 50% 18%,color-mix(in srgb,var(--mood-color) 26%,#fff),#fffdf8 74%);
+ box-shadow:
+  inset 0 2px 0 #fff,
+  0 4px 0 color-mix(in srgb,var(--mood-color) 80%,#0b1e26),
+  0 0 20px color-mix(in srgb,var(--mood-color) 52%,transparent);
+}
+.game-mood-gem{
+ display:grid;
+ place-items:center;
+ width:50px;
+ height:50px;
+ border-radius:999px;
+ background:
+  radial-gradient(circle at 32% 26%,#ffffff 0%,color-mix(in srgb,var(--mood-color) 16%,#ffffff) 66%,color-mix(in srgb,var(--mood-color) 32%,#ffffff) 100%);
+ border:2.5px solid color-mix(in srgb,var(--mood-color) 64%,#ffffff);
+ box-shadow:
+  inset 0 2px 4px rgba(255,255,255,.9),
+  0 4px 10px color-mix(in srgb,var(--mood-color) 34%,transparent);
+ animation:fit-vibe-float 3s ease-in-out infinite;
+}
+.vibe-sticker-icon{
+ display:grid;
+ place-items:center;
+ width:44px;
+ height:44px;
+}
+.vibe-sticker-icon svg{
+ width:42px;
+ height:42px;
+ filter:drop-shadow(0 2px 3px rgba(15,23,42,.18));
+ transition:transform .18s cubic-bezier(.22,1.28,.46,1);
+}
+.game-mood-charm:nth-child(2) .game-mood-gem{animation-delay:-.5s}
+.game-mood-charm:nth-child(3) .game-mood-gem{animation-delay:-1s}
+.game-mood-charm:nth-child(4) .game-mood-gem{animation-delay:-1.5s}
+.game-mood-charm:nth-child(5) .game-mood-gem{animation-delay:-2s}
+.game-mood-label{
+ font-size:12px;
+ font-weight:900;
+ color:#2b180c;
+ line-height:1.2;
+}
+.game-mood-sub{
+ font-size:10px;
+ font-weight:700;
+ color:#6b4d38;
+ line-height:1.3;
+}
+/* Real 3-trait mini energy bars from preset.personality */
+.game-mood-bars{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:4px;
+ width:100%;
+ max-width:98px;
+ margin-top:3px;
+}
+.game-mood-bars span{
+ display:block;
+ height:5px;
+ overflow:hidden;
+ border-radius:999px;
+ background:rgba(47,29,17,.14);
+}
+.game-mood-bars i{
+ display:block;
+ height:100%;
+ border-radius:999px;
+ background:var(--mood-color);
+ min-width:16%;
+}
+
+/* Carved wooden & brass hero nameplate plaque */
+.game-nameplate{
+ position:relative;
+ padding:10px 12px 11px;
+ border-radius:14px;
+ border:2px solid #8a5b2b;
+ background:
+  repeating-linear-gradient(90deg,rgba(255,228,180,.06) 0 2px,transparent 2px 16px),
+  linear-gradient(180deg,#6e4324 0%,#4f2d16 100%);
+ box-shadow:
+  inset 0 1px 0 rgba(255,228,176,.35),
+  0 4px 10px rgba(8,3,1,.45);
+}
+.game-nameplate-rivet{
+ position:absolute;
+ top:7px;
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff0b8,#c48c38 65%,#6c4312);
+ box-shadow:0 1px 2px rgba(0,0,0,.55);
+ pointer-events:none;
+}
+.game-nameplate-rivet:nth-child(1){left:7px}
+.game-nameplate-rivet:nth-child(2){right:7px}
+.game-nameplate-label{
+ font-size:11.5px;
+ font-weight:900;
+ color:#ffefc8;
+ text-shadow:0 1px 2px rgba(15,6,2,.8);
+ padding-inline:8px;
+}
+.game-reset-chip{
+ display:inline-flex;
+ align-items:center;
+ gap:4px;
+ min-height:30px;
+ padding:4px 9px;
+ border-radius:9px;
+ border:1px solid #d4a355;
+ background:linear-gradient(180deg,#4f2e18,#382010);
+ color:#fae2aa;
+ font-size:10.5px;
+ font-weight:800;
+ cursor:pointer;
+ transition:filter .16s ease,transform .12s ease;
+}
+.game-reset-chip:hover{filter:brightness(1.18)}
+.game-reset-chip:active{transform:scale(.95)}
+.game-reset-chip:focus-visible{outline:2px solid #fde047;outline-offset:1px}
+.game-nameplate-input{
+ margin-top:7px;
+ min-height:42px;
+ width:100%;
+ padding:6px 12px;
+ border-radius:10px;
+ border:2px solid #c9974c;
+ background:#fff8e8;
+ color:#2b180c;
+ font-size:13.5px;
+ font-weight:800;
+ outline:none;
+ box-shadow:inset 0 2px 5px rgba(56,30,10,.22);
+}
+.game-nameplate-input::placeholder{color:#9a7b5c;font-weight:700}
+.game-nameplate-input:focus{
+ border-color:#fde047;
+ box-shadow:inset 0 2px 4px rgba(56,30,10,.15),0 0 0 3px rgba(253,224,71,.35);
+}
+
+@keyframes armoire-drawer-slide{
+ from{opacity:.25;transform:translateY(-8px) scaleY(.97)}
+ to{opacity:1;transform:translateY(0) scaleY(1)}
+}
+
+/* Turned wooden feet + soft floor shadow */
+.armoire-feet{
+ position:relative;
+ z-index:2;
+ display:flex;
+ justify-content:space-between;
+ margin-inline:22px;
+ height:11px;
+ pointer-events:none;
+}
+.armoire-feet i{
+ display:block;
+ width:32px;
+ height:100%;
+ border-radius:0 0 8px 8px;
+ background:linear-gradient(90deg,#3a1e0e 0%,#683d20 35%,#4d2b15 70%,#2b1509 100%);
+ box-shadow:0 3px 5px rgba(15,6,2,.45);
+}
+.armoire-ground-shadow{
+ position:relative;
+ z-index:0;
+ height:12px;
+ margin:-5px 12px 0;
+ border-radius:50%;
+ background:radial-gradient(ellipse at 50% 50%,rgba(28,14,5,.36) 0%,transparent 74%);
+ pointer-events:none;
+}
+
+@media(min-width:1024px){
+ .fit-room .fit-scene{
+  border-radius:28px;
+  border:1px solid var(--g-border);
+  box-shadow:var(--g-shadow);
+ }
+ .fit-stage-core{
+  margin-top:8px;
+  flex-direction:column;
+ }
+ .fit-room .fit-target{width:min(41dvh,340px)}
+ .fit-stickers{
+  position:static;
+  flex-direction:row;
+  justify-content:center;
+  gap:8px;
+  margin-top:14px;
+ }
+ .fit-wardrobe-dock{
+  background:var(--g-surface);
+  border-color:var(--g-border);
+  box-shadow:var(--g-shadow);
+ }
+}
+@media(max-height:540px) and (orientation:landscape){
+ .fit-room{grid-template-columns:38% minmax(0,1fr);align-items:start;gap:10px}
+ .fit-room .fit-scene{border-radius:22px;border:1px solid var(--g-border);margin-inline:0}
+ .fit-stage-core{margin-top:-10px}
+ .fit-stickers{display:none}
+ .fit-room .fit-target{width:min(44dvh,220px)}
+}
+@media(max-width:767px){
+ .fit-room,.fit-wardrobe-dock,.armoire{overflow-x:clip}
+ .armoire[data-open="true"] .armoire-door-left{transform:rotateY(-82deg)}
+ .armoire[data-open="true"] .armoire-door-right{transform:rotateY(82deg)}
+}
+@media(max-width:600px){
+ .fit-room [role=tab]{min-height:48px;padding:4px}
+ .fit-room .fit-scene{padding-bottom:8px}
+ .fit-stage-core{margin-top:2px}
+ .fit-room .fit-target{width:min(24dvh,54vw,186px)}
+ .fit-color-dock{gap:6px;padding:5px 9px;margin-top:2px}
+ .fit-color-swatch,.fit-color-custom{width:26px;height:26px;border-width:2px}
+ .fit-color-reset{width:24px;height:24px}
+ .armoire{margin:2px auto 10px;padding-inline:0}
+ .armoire-body{margin-inline:2px;padding:8px 8px 10px}
+ .armoire-doors{inset:8px 8px 10px}
+ .armoire-interior{min-height:232px}
+ .armoire-rail{gap:4px;padding:12px 0 6px}
+ .armoire-rod{top:13px;height:7px}
+ .armoire-rod-items{padding-inline:4px}
+ .fit-controls .fit-card{min-height:82px;padding:6px 1px 2px}
+ .fit-hanging-item{padding-top:12px}
+ .fit-hanger{width:34px;height:22px;top:-2px}
+ .fit-garment{width:min(56px,100%);height:56px}
+ .fit-garment canvas{width:54px;height:54px}
+ .fit-empty-slot{width:42px;height:42px;margin-top:6px}
+ .fit-equipped-mark{top:16px;inset-inline-end:calc(50% - 24px);width:19px;height:19px}
+ .fit-equipped-mark svg{width:11px;height:11px}
+ .armoire[data-drawer-open="true"] .armoire-interior{height:58px}
+ .armoire-base{gap:4px;padding:5px 5px 6px}
+ .fit-controls .armoire-drawer-btn{min-height:54px;gap:3px;padding:6px 2px 5px}
+ .armoire-drawer-pull{width:24px;height:9px}
+ .armoire-drawer-tag{padding:2px 4px;gap:3px;font-size:10px}
+ .armoire-drawer-tag svg{width:11px;height:11px}
+ .armoire-drawer-tray{padding:5px}
+ .armoire-drawer-tray-inner{padding:8px}
+ .game-cubby-slot{min-height:84px;padding:7px 4px}
+ .game-cubby-slot .wardrobe-icon{width:42px;height:42px}
+ .game-cubby-slot .wardrobe-icon svg{width:40px;height:40px}
+ .game-cubby-label{font-size:10px}
+ .game-keycap{min-height:76px;padding:7px 4px}
+ .game-keycap-icon{width:40px;height:40px;border-radius:12px}
+ .motion-sticker-icon{width:36px;height:36px}
+ .motion-sticker-icon svg{width:34px;height:34px}
+ .game-led-switch{min-height:34px}
+ .game-mood-charm{min-height:96px;padding:8px 6px}
+ .game-mood-gem{width:46px;height:46px}
+ .vibe-sticker-icon{width:40px;height:40px}
+ .vibe-sticker-icon svg{width:38px;height:38px}
+}
+@media(max-height:540px) and (orientation:landscape) and (max-width:900px){
+ .fit-room .fit-target{width:min(36dvh,200px)}
+}
+
+.fit-motion-card{overflow:hidden;background-image:linear-gradient(145deg,#ffffffb8,transparent 72%)}
+.fit-motion-card:focus-visible,.fit-vibe-card:focus-visible{outline:3px solid var(--g-border-strong);outline-offset:2px}
+.fit-move-icon{position:relative;display:grid;place-items:center;width:52px;height:52px;border:1px solid color-mix(in srgb,var(--motion-color,#168c73) 18%,transparent);border-radius:18px;color:var(--motion-color,#168c73);background:linear-gradient(145deg,#fff,color-mix(in srgb,var(--motion-color,#168c73) 12%,var(--g-surface-strong)));box-shadow:0 5px 13px color-mix(in srgb,var(--motion-color,#168c73) 15%,transparent);transition:transform .2s ease,box-shadow .2s ease}
+.fit-tone-0{--motion-color:#168c73}.fit-tone-1{--motion-color:#437bd0}.fit-tone-2{--motion-color:#bd6d3e}.fit-tone-3{--motion-color:#9166c7}.fit-tone-4{--motion-color:#388a5c}
+.fit-motion-card:hover .fit-move-icon{transform:translateY(-2px) rotate(-4deg);box-shadow:0 8px 16px color-mix(in srgb,var(--motion-color) 20%,transparent)}
+.fit-playing-mark{position:absolute;inset:auto -4px -3px auto;display:grid;place-items:center;width:20px;height:20px;border:2px solid var(--g-surface-strong);border-radius:50%;color:#fff;background:var(--motion-color);animation:fit-playing-pulse 1s ease-in-out infinite}
+.fit-move-icon.is-playing svg{animation:fit-motion-rock .65s ease-in-out infinite alternate}
+.fit-motion-enable{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:34px;margin-top:5px;padding:4px 8px;border:1px solid var(--g-border);border-radius:11px;background:var(--g-surface-strong);font-size:11px;font-weight:850;color:var(--g-text-secondary);transition:background .18s ease,color .18s ease,border-color .18s ease}
+.fit-motion-enable[aria-pressed=true]{color:#14785e;border-color:#76c2a3;background:#e4f6eb}
+.fit-vibe-card{min-height:124px!important;border-radius:20px!important;background-image:linear-gradient(145deg,#ffffffa8,transparent 76%)}
+.fit-vibe-icon{display:grid;place-items:center;width:52px;height:52px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:18px;background:linear-gradient(145deg,#fff,color-mix(in srgb,currentColor 13%,var(--g-surface-strong)));box-shadow:0 5px 13px color-mix(in srgb,currentColor 14%,transparent);transition:transform .2s ease,box-shadow .2s ease}
+.fit-vibe-icon svg{animation:fit-vibe-float 2.8s ease-in-out infinite}
+.fit-vibe-card:nth-child(2) .fit-vibe-icon svg{animation-delay:.24s}.fit-vibe-card:nth-child(3) .fit-vibe-icon svg{animation-delay:.48s}.fit-vibe-card:nth-child(4) .fit-vibe-icon svg{animation-delay:.72s}.fit-vibe-card:nth-child(5) .fit-vibe-icon svg{animation-delay:.96s}
+.fit-vibe-card:hover .fit-vibe-icon{transform:translateY(-2px) rotate(3deg)}
+@keyframes fit-playing-pulse{50%{transform:scale(1.13)}}
+@keyframes fit-hanger-sway{0%,100%{transform:rotate(-.35deg)}50%{transform:rotate(.35deg)}}
+@keyframes fit-motion-rock{to{transform:translateY(-2px) rotate(-5deg)}}
+@keyframes fit-vibe-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+
+@media(prefers-reduced-motion:reduce),(update:slow){.fit-curtain i{animation:none}.fit-curtain{display:none}.fit-card,.fit-move-icon,.fit-vibe-icon,.armoire-door,.armoire-rail,.armoire-lights i,.fit-hanging-item,.armoire-latch-btn,.armoire-drawer-btn,.armoire-drawer-pull,.armoire-body,.game-cubby-slot,.game-keycap,.game-mood-charm,.game-cubby-slot .wardrobe-icon,.motion-sticker-icon svg,.vibe-sticker-icon svg,.gstudio-boom-mic,.gstudio-ch-btn,.gstudio-mpc-pad,.gstudio-garment-peg,.gstudio-prop-cubby,.gstudio-beam-cone,.gstudio-mini-beam{transition:none!important}.fit-hanging-item,.fit-playing-mark,.fit-vibe-icon svg,.fit-move-icon.is-playing svg,.armoire-drawer-tray,.game-mood-gem,.game-eq-bars i,.game-keycap-icon.is-playing svg,.game-keycap-icon.is-playing .motion-sticker-icon svg,.gstudio-onair-bulb,.gstudio-beam-cone{animation:none!important}}
+.wardrobe-icon{display:grid;place-items:center;width:48px;height:48px}.wardrobe-icon svg{width:46px;height:46px}
+
+/* ============================================================================
+   Theme-Synced Soundstage Booth & Producer Mixing Console
+   ============================================================================ */
+.gstudio-root{padding-bottom:calc(env(safe-area-inset-bottom) + 16px)}
+
+/* ---------- Mobile Sticky Compact Soundstage ---------- */
+.gstudio-mobile-dock{
+ position:sticky;
+ top:56px;
+ z-index:30;
+ margin-inline:-12px;
+ margin-bottom:14px;
+ padding:8px 12px 10px;
+ border-bottom:2px solid color-mix(in srgb,var(--g-teal) 26%,var(--g-toy-border));
+ background:color-mix(in srgb,var(--g-bg-base) 92%,transparent);
+ backdrop-filter:blur(12px);
+ -webkit-backdrop-filter:blur(12px);
+}
+.gstudio-mini-booth{
+ position:relative;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:7px 9px;
+ border-radius:18px;
+ border:2px solid color-mix(in srgb,var(--g-isl-earth-mid,#7d4c2a) 68%,var(--g-teal));
+ background:
+  radial-gradient(ellipse 75% 70% at 18% 0%,color-mix(in srgb,var(--key-light,var(--g-warm)) 26%,transparent),transparent 72%),
+  linear-gradient(180deg,color-mix(in srgb,var(--booth-bg,var(--g-deep)) 90%,#07111a) 0%,color-mix(in srgb,var(--g-deep) 88%,#060b12) 100%);
+ box-shadow:
+  inset 0 1px 0 rgba(255,235,190,.28),
+  0 4px 0 color-mix(in srgb,var(--g-isl-earth-dark,#59331c) 72%,var(--g-toy-lip)),
+  0 10px 18px -10px rgba(8,4,1,.45);
+}
+.gstudio-mini-beam{
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ background:
+  radial-gradient(circle at 22% 0%,color-mix(in srgb,var(--key-light,var(--g-warm)) 28%,transparent),transparent 54%),
+  radial-gradient(circle at 82% 15%,color-mix(in srgb,var(--rim-light,var(--g-teal)) 22%,transparent),transparent 58%);
+}
+.gstudio-mini-avatar{
+ position:relative;
+ width:66px;
+ height:66px;
+ flex-shrink:0;
+ z-index:2;
+}
+.gstudio-onair-pill{
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ height:20px;
+ padding:0 7px;
+ border-radius:999px;
+ border:1px solid rgba(255,255,255,.22);
+ background:rgba(15,23,42,.62);
+ color:#e2e8f0;
+ font-size:10px;
+ font-weight:900;
+}
+.gstudio-onair-pill i{
+ display:block;
+ width:6px;
+ height:6px;
+ border-radius:999px;
+ background:var(--g-teal);
+}
+.gstudio-onair-pill[data-live="true"]{
+ border-color:rgba(248,113,113,.65);
+ background:rgba(127,29,29,.88);
+ color:#fee2e2;
+ box-shadow:0 0 12px rgba(239,68,68,.45);
+}
+.gstudio-onair-pill[data-live="true"] i{
+ background:#f87171;
+ box-shadow:0 0 8px #ef4444;
+}
+.gstudio-take-tag{
+ padding:1px 6px;
+ border-radius:5px;
+ border:1px solid color-mix(in srgb,var(--g-warm) 45%,transparent);
+ background:rgba(15,23,42,.64);
+ color:var(--g-sand,#fff4cf);
+ font-size:10px;
+ font-weight:900;
+}
+.gstudio-mini-tool,.gstudio-mini-magic{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ min-height:28px;
+ padding:0 10px;
+ border-radius:9px;
+ font-size:10.5px;
+ font-weight:900;
+ cursor:pointer;
+ transition:transform .12s ease,filter .12s ease;
+}
+.gstudio-mini-tool{
+ border:1px solid rgba(255,255,255,.26);
+ background:color-mix(in srgb,var(--g-teal) 26%,rgba(15,23,42,.75));
+ color:#f8fafc;
+}
+.gstudio-mini-magic{
+ border:1px solid rgba(255,255,255,.32);
+ background:linear-gradient(135deg,var(--g-coral,#ff7a59) 0%,var(--g-teal,#0284c7) 100%);
+ color:#fff;
+ box-shadow:0 2px 0 rgba(0,0,0,.35);
+}
+.gstudio-booth-badge-btn{
+ position:relative;
+ z-index:2;
+ display:grid;
+ place-items:center;
+ width:38px;
+ height:38px;
+ flex-shrink:0;
+ border-radius:12px;
+ border:1.5px solid var(--g-isl-bamboo-hi,#f0d784);
+ background:linear-gradient(180deg,var(--g-isl-bamboo-mid,#caa14e) 0%,var(--g-isl-earth-mid,#7d4c2a) 100%);
+ box-shadow:0 3px 0 var(--g-isl-earth-deep,#3d2111),inset 0 1px 0 rgba(255,248,220,.45);
+ font-size:17px;
+ cursor:pointer;
+}
+.gstudio-booth-badge-btn:active{transform:translateY(2px)}
+
+/* ---------- Desktop Theme-Synced Soundstage Booth ---------- */
+.gstudio-booth{
+ position:relative;
+ width:100%;
+ isolation:isolate;
+}
+.gstudio-cornice{
+ position:relative;
+ z-index:4;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ margin-inline:-3px;
+ pointer-events:none;
+}
+.gstudio-cornice-cap{
+ display:block;
+ width:100%;
+ height:15px;
+ border-radius:8px 8px 3px 3px;
+ background:linear-gradient(
+  180deg,
+  color-mix(in srgb,var(--g-isl-earth-light,#a36a3c) 72%,var(--g-isl-bamboo-mid,#caa14e)) 0%,
+  color-mix(in srgb,var(--g-isl-earth-mid,#7d4c2a) 84%,#59331c) 50%,
+  var(--g-isl-earth-dark,#59331c) 100%
+ );
+ box-shadow:
+  inset 0 2px 0 rgba(255,234,195,.4),
+  inset 0 -2px 3px rgba(24,11,4,.5),
+  0 4px 8px rgba(14,24,36,.26);
+}
+.gstudio-cornice-lip{
+ display:block;
+ width:97.5%;
+ height:9px;
+ border-radius:0 0 3px 3px;
+ background:
+  repeating-linear-gradient(90deg,rgba(46,24,10,.15) 0 1px,transparent 1px 16px),
+  linear-gradient(180deg,var(--g-isl-earth-dark,#59331c) 0%,var(--g-isl-earth-mid,#7d4c2a) 54%,var(--g-isl-earth-deep,#3d2111) 100%);
+ box-shadow:inset 0 1px 0 rgba(255,222,175,.28),0 5px 10px -2px rgba(20,9,3,.48);
+}
+
+.gstudio-booth-cabinet{
+ position:relative;
+ margin-inline:6px;
+ padding:11px 12px 12px;
+ border-radius:4px 4px 12px 12px;
+ border:1.5px solid var(--g-isl-earth-deep,#3d2111);
+ background:
+  repeating-linear-gradient(90deg,rgba(24,12,5,.16) 0 2px,rgba(255,226,184,.06) 2px 5px,transparent 5px 13px),
+  linear-gradient(
+   90deg,
+   var(--g-isl-earth-dark,#59331c) 0%,
+   var(--g-isl-earth-light,#a36a3c) 5%,
+   var(--g-isl-earth-mid,#7d4c2a) 10%,
+   var(--g-isl-earth-mid,#7d4c2a) 90%,
+   var(--g-isl-earth-light,#a36a3c) 95%,
+   var(--g-isl-earth-dark,#59331c) 100%
+  );
+ box-shadow:
+  inset 0 0 0 1px rgba(255,228,184,.22),
+  inset 0 10px 14px -8px rgba(15,6,2,.68),
+  0 18px 30px -18px rgba(12,20,30,.68);
+}
+.gstudio-booth-feet{
+ display:flex;
+ justify-content:space-between;
+ margin-inline:24px;
+ height:11px;
+ pointer-events:none;
+}
+.gstudio-booth-feet i{
+ display:block;
+ width:34px;
+ height:100%;
+ border-radius:0 0 8px 8px;
+ background:linear-gradient(90deg,var(--g-isl-earth-deep) 0%,var(--g-isl-earth-mid) 35%,var(--g-isl-earth-dark) 70%,var(--g-isl-earth-deep) 100%);
+ box-shadow:0 3px 5px rgba(15,6,2,.4);
+}
+
+/* Top Lintel: Backlit ON AIR Sign + Take Slate */
+.gstudio-booth-lintel{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ margin-bottom:10px;
+ padding:7px 10px;
+ border-radius:10px;
+ border:1.5px solid var(--g-isl-earth-deep,#3d2111);
+ background:linear-gradient(180deg,color-mix(in srgb,var(--g-deep) 74%,var(--g-isl-earth-deep)) 0%,color-mix(in srgb,var(--g-deep) 86%,#060d14) 100%);
+ box-shadow:inset 0 2px 6px rgba(0,0,0,.55),0 1px 0 rgba(255,225,180,.18);
+}
+.gstudio-onair-sign{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ min-width:0;
+ padding:5px 10px;
+ border-radius:8px;
+ border:1.5px solid color-mix(in srgb,var(--g-teal) 45%,rgba(255,255,255,.22));
+ background:linear-gradient(180deg,color-mix(in srgb,var(--g-teal) 20%,#1e293b) 0%,#0f172a 100%);
+ color:#e2e8f0;
+ box-shadow:inset 0 2px 5px rgba(0,0,0,.45);
+ transition:border-color .22s ease,box-shadow .22s ease,background .22s ease;
+}
+.gstudio-onair-sign[data-live="true"]{
+ border-color:#f87171;
+ background:linear-gradient(180deg,#7f1d1d 0%,#450a0a 100%);
+ color:#fff1f2;
+ box-shadow:inset 0 1px 0 rgba(254,202,202,.32),0 0 18px rgba(239,68,68,.55);
+}
+.gstudio-onair-bulb{
+ width:9px;
+ height:9px;
+ flex-shrink:0;
+ border-radius:999px;
+ background:var(--g-teal);
+ border:1px solid rgba(255,255,255,.45);
+}
+.gstudio-onair-sign[data-live="true"] .gstudio-onair-bulb{
+ background:#ef4444;
+ box-shadow:0 0 10px #f87171;
+ animation:gstudio-onair-pulse 1.1s ease-in-out infinite;
+}
+@keyframes gstudio-onair-pulse{
+ 0%,100%{opacity:1;transform:scale(1)}
+ 50%{opacity:.55;transform:scale(.86)}
+}
+.gstudio-take-slate{
+ padding:4px 8px;
+ border-radius:6px;
+ border:1px solid color-mix(in srgb,var(--g-isl-bamboo-hi,#f0d784) 45%,transparent);
+ background:rgba(15,23,42,.66);
+ color:var(--g-sand,#fff4cf);
+ font-size:11px;
+ font-weight:900;
+ box-shadow:inset 0 1px 3px rgba(0,0,0,.5);
+}
+.gstudio-brass-btn{
+ display:grid;
+ place-items:center;
+ width:32px;
+ height:32px;
+ border-radius:9px;
+ border:1.5px solid var(--g-isl-bamboo-hi,#f0d784);
+ background:linear-gradient(180deg,var(--g-warm,#ffd43b) 0%,var(--g-isl-bamboo-mid,#caa14e) 100%);
+ box-shadow:0 2px 0 var(--g-isl-bamboo-dark,#8c6525),inset 0 1px 0 rgba(255,252,235,.72);
+ font-size:15px;
+ cursor:pointer;
+ transition:transform .12s ease,filter .12s ease;
+}
+.gstudio-brass-btn:hover{filter:brightness(1.06)}
+.gstudio-brass-btn:active{transform:translateY(2px);box-shadow:none}
+
+/* Soundstage Interior */
+.gstudio-stage-bay{
+ position:relative;
+ overflow:hidden;
+ min-height:316px;
+ padding:22px 12px 12px;
+ border-radius:8px;
+ border:2px solid var(--g-isl-earth-deep,#3d2111);
+ background:
+  radial-gradient(ellipse 90% 55% at 50% 10%,color-mix(in srgb,var(--key-light,var(--g-warm)) 20%,transparent) 0%,transparent 70%),
+  radial-gradient(ellipse 80% 60% at 85% 30%,color-mix(in srgb,var(--rim-light,var(--g-teal)) 18%,transparent) 0%,transparent 75%),
+  linear-gradient(180deg,color-mix(in srgb,var(--booth-bg,var(--g-deep)) 90%,#070c12) 0%,color-mix(in srgb,var(--g-deep) 88%,#060a10) 100%);
+ box-shadow:
+  inset 0 14px 26px rgba(4,8,12,.72),
+  inset 10px 0 16px -8px rgba(4,8,12,.68),
+  inset -10px 0 16px -8px rgba(4,8,12,.68);
+}
+.gstudio-acoustic-wall{
+ position:absolute;
+ inset:0 0 64px;
+ pointer-events:none;
+ opacity:.34;
+ background:
+  linear-gradient(90deg,color-mix(in srgb,var(--g-isl-earth-light) 38%,transparent) 0 14px,transparent 14px calc(100% - 14px),color-mix(in srgb,var(--g-isl-earth-light) 38%,transparent) calc(100% - 14px)),
+  repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px),
+  repeating-linear-gradient(45deg,rgba(0,0,0,.35) 0 2px,transparent 2px 14px);
+}
+
+/* Brushed Brass Lighting Truss + 2 Spotlights */
+.gstudio-rig-truss{
+ position:absolute;
+ top:0;
+ inset-inline:10px;
+ height:50px;
+ pointer-events:none;
+ z-index:4;
+}
+.gstudio-truss-bar{
+ display:block;
+ width:100%;
+ height:7px;
+ margin-top:7px;
+ border-radius:4px;
+ background:linear-gradient(180deg,var(--g-isl-bamboo-dark) 0%,var(--g-isl-bamboo-mid) 26%,var(--g-isl-bamboo-hi) 50%,var(--g-isl-bamboo-mid) 78%,var(--g-isl-earth-deep) 100%);
+ box-shadow:0 3px 8px rgba(0,0,0,.6);
+}
+.gstudio-spot{
+ position:absolute;
+ top:7px;
+ width:28px;
+ height:34px;
+}
+.gstudio-spot-left{left:14%;transform:rotate(-16deg);transform-origin:50% 0}
+.gstudio-spot-right{right:14%;transform:rotate(16deg);transform-origin:50% 0}
+.gstudio-spot-yoke{
+ display:block;
+ width:4px;
+ height:8px;
+ margin:0 auto;
+ background:var(--g-isl-bamboo-mid);
+}
+.gstudio-spot-can{
+ display:block;
+ width:24px;
+ height:18px;
+ margin:0 auto;
+ border-radius:5px 5px 2px 2px;
+ border:1px solid #94a3b8;
+ background:linear-gradient(90deg,#1e293b 0%,#475569 45%,#0f172a 100%);
+ box-shadow:0 4px 8px rgba(0,0,0,.55);
+}
+.gstudio-spot-lens{
+ display:block;
+ width:20px;
+ height:5px;
+ margin:0 auto;
+ border-radius:0 0 8px 8px;
+ background:var(--key-light,var(--g-warm));
+ box-shadow:0 2px 12px 3px var(--key-light,var(--g-warm));
+}
+.gstudio-spot-right .gstudio-spot-lens{
+ background:var(--rim-light,var(--g-teal));
+ box-shadow:0 2px 12px 3px var(--rim-light,var(--g-teal));
+}
+.gstudio-beam-cone{
+ position:absolute;
+ top:28px;
+ left:50%;
+ width:146px;
+ height:260px;
+ transform:translateX(-50%);
+ clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);
+ pointer-events:none;
+ opacity:.18;
+ filter:blur(2px);
+ transition:opacity .3s ease;
+}
+.gstudio-beam-cone-left{
+ background:linear-gradient(180deg,color-mix(in srgb,var(--key-light,var(--g-warm)) 72%,#fff) 0%,transparent 92%);
+}
+.gstudio-beam-cone-right{
+ background:linear-gradient(180deg,color-mix(in srgb,var(--rim-light,var(--g-teal)) 68%,#fff) 0%,transparent 92%);
+}
+.gstudio-booth[data-live="true"] .gstudio-beam-cone{opacity:.3}
+
+/* Interactive Suspended Studio Condenser Boom Mic */
+.gstudio-boom-mic{
+ position:absolute;
+ top:0;
+ inset-inline-end:12px;
+ z-index:12;
+ width:66px;
+ height:84px;
+ padding:0;
+ border:0;
+ background:transparent;
+ cursor:pointer;
+ transform-origin:72% 0;
+ transition:transform .22s cubic-bezier(.22,.82,.26,1),filter .2s ease;
+ filter:drop-shadow(0 6px 8px rgba(0,0,0,.55));
+}
+.gstudio-boom-mic:hover{transform:rotate(-5deg) scale(1.05)}
+.gstudio-boom-mic:active{transform:rotate(4deg) scale(.96)}
+.gstudio-boom-mic[data-active="true"]{filter:drop-shadow(0 6px 12px color-mix(in srgb,var(--g-teal) 50%,transparent))}
+
+/* Soundstage Floor & Pool */
+.gstudio-stage-floor{
+ position:absolute;
+ inset-inline:0;
+ bottom:0;
+ height:74px;
+ pointer-events:none;
+ background:
+  repeating-linear-gradient(90deg,rgba(255,210,160,.05) 0 1px,transparent 1px 42px),
+  linear-gradient(180deg,var(--g-isl-earth-dark,#59331c) 0%,var(--g-isl-earth-mid,#7d4c2a) 45%,var(--g-isl-earth-deep,#3d2111) 100%);
+ border-top:2px solid color-mix(in srgb,var(--g-isl-bamboo-hi,#f0d784) 40%,transparent);
+ box-shadow:inset 0 6px 14px rgba(0,0,0,.5);
+}
+.gstudio-floor-spotlight{
+ position:absolute;
+ bottom:38px;
+ left:50%;
+ width:210px;
+ height:40px;
+ transform:translateX(-50%);
+ border-radius:999px;
+ pointer-events:none;
+ background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--key-light,var(--g-warm)) 42%,transparent) 0%,transparent 72%);
+ filter:blur(8px);
+}
+
+/* Lighting Gel Rack Bar */
+.gstudio-light-rack{
+ position:relative;
+ z-index:12;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ margin-top:4px;
+ padding:5px 10px;
+ border-radius:10px;
+ border:1px solid rgba(255,255,255,.16);
+ background:rgba(9,16,22,.72);
+ backdrop-filter:blur(6px);
+}
+.gstudio-light-rack-label{
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ color:var(--g-sand,#fff4cf);
+ font-size:11px;
+ font-weight:800;
+}
+.gstudio-light-gel{
+ display:grid;
+ place-items:center;
+ width:24px;
+ height:24px;
+ border-radius:999px;
+ border:2px solid rgba(255,255,255,.35);
+ color:#0f172a;
+ cursor:pointer;
+ box-shadow:inset 0 -2px 4px rgba(0,0,0,.35),0 2px 5px rgba(0,0,0,.45);
+ transition:transform .14s ease,border-color .14s ease;
+}
+.gstudio-light-gel:hover{transform:scale(1.12)}
+.gstudio-light-gel[aria-pressed="true"]{
+ border-color:#fff;
+ box-shadow:0 0 0 2px rgba(255,255,255,.45),0 0 12px currentColor;
+}
+
+/* Booth Base Ledge: Name Plaque + Quick Triggers */
+.gstudio-booth-ledge{
+ margin-top:10px;
+ padding:10px;
+ border-radius:10px;
+ border:1.5px solid var(--g-isl-earth-deep,#3d2111);
+ background:linear-gradient(180deg,color-mix(in srgb,var(--g-isl-earth-dark,#59331c) 88%,var(--g-deep)) 0%,var(--g-isl-earth-deep,#3d2111) 100%);
+ box-shadow:inset 0 1px 0 rgba(255,224,175,.22),inset 0 -3px 6px rgba(0,0,0,.42);
+}
+.gstudio-stage-plaque{
+ padding:7px 11px;
+ border-radius:9px;
+ border:1.5px solid var(--g-isl-bamboo-mid,#caa14e);
+ background:linear-gradient(180deg,color-mix(in srgb,var(--g-deep) 74%,var(--g-isl-earth-deep)) 0%,var(--g-isl-earth-deep,#3d2111) 100%);
+ box-shadow:inset 0 1px 0 rgba(255,232,184,.2);
+}
+
+.gstudio-deck-trigger,.gstudio-deck-magic{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ min-height:36px;
+ padding:0 10px;
+ border-radius:10px;
+ font-size:11.5px;
+ font-weight:850;
+ cursor:pointer;
+ transition:transform .12s ease,filter .12s ease;
+}
+.gstudio-deck-trigger{
+ flex:1 1 0;
+ border:1.5px solid var(--g-isl-bamboo-mid,#caa14e);
+ background:linear-gradient(180deg,var(--g-isl-earth-light,#a36a3c) 0%,var(--g-isl-earth-dark,#59331c) 100%);
+ color:#fff8e8;
+ box-shadow:0 3px 0 var(--g-isl-earth-deep,#3d2111),inset 0 1px 0 rgba(255,232,184,.34);
+}
+.gstudio-deck-trigger:hover{filter:brightness(1.08)}
+.gstudio-deck-trigger:active{transform:translateY(2px);box-shadow:0 1px 0 var(--g-isl-earth-deep)}
+.gstudio-deck-magic{
+ border:1.5px solid rgba(255,255,255,.35);
+ background:linear-gradient(135deg,var(--g-coral,#ff7a59) 0%,var(--g-teal,#0284c7) 100%);
+ color:#fff;
+ box-shadow:0 3px 0 color-mix(in srgb,var(--g-deep) 75%,#000),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.gstudio-deck-magic:hover{filter:brightness(1.06)}
+.gstudio-deck-magic:active{transform:translateY(2px);box-shadow:none}
+
+/* ============================================================================
+   Theme-Synced Producer Mixing Console
+   ============================================================================ */
+.gstudio-console{
+ border-radius:24px;
+ border:2px solid color-mix(in srgb,var(--g-teal) 28%,var(--g-toy-border));
+ padding:12px;
+ background:
+  radial-gradient(ellipse 90% 40% at 50% 0%,color-mix(in srgb,var(--g-aqua) 16%,transparent) 0%,transparent 70%),
+  linear-gradient(180deg,color-mix(in srgb,var(--g-surface-soft) 90%,var(--g-teal) 10%) 0%,color-mix(in srgb,var(--g-surface) 95%,var(--g-sand) 5%) 100%);
+ box-shadow:
+  inset 0 2px 0 rgba(255,255,255,.36),
+  0 7px 0 color-mix(in srgb,var(--g-teal) 24%,var(--g-toy-lip)),
+  var(--g-shadow);
+}
+.gstudio-console-top{
+ margin-bottom:10px;
+ padding:10px 12px;
+ border-radius:16px;
+ border:1.5px solid color-mix(in srgb,var(--g-teal) 22%,var(--g-border));
+ background:color-mix(in srgb,var(--g-surface-strong) 92%,var(--g-accent-soft));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),var(--g-card-lip);
+}
+.gstudio-console-header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.gstudio-screw{
+ display:inline-block;
+ width:10px;
+ height:10px;
+ border-radius:999px;
+ border:1px solid var(--g-isl-earth-dark,#59331c);
+ background:
+  linear-gradient(135deg,transparent 42%,var(--g-isl-earth-dark) 42% 58%,transparent 58%),
+  radial-gradient(circle at 32% 30%,#fff3c4,var(--g-isl-bamboo-mid,#caa14e) 68%,var(--g-isl-earth-mid,#7d4c2a));
+ box-shadow:0 1px 2px rgba(0,0,0,.22);
+}
+.gstudio-mute-btn{
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ min-height:30px;
+ padding:0 10px;
+ border-radius:10px;
+ border:1.5px solid var(--g-border);
+ background:var(--g-surface-muted);
+ color:var(--g-text-muted);
+ font-size:11px;
+ font-weight:800;
+ cursor:pointer;
+}
+.gstudio-mute-btn[data-on="true"]{
+ border-color:color-mix(in srgb,var(--g-teal) 45%,var(--g-border));
+ background:var(--g-accent-soft);
+ color:var(--g-accent-ink);
+}
+
+/* Console Channel Selector Buttons */
+.gstudio-ch-btn{
+ position:relative;
+ display:flex;
+ align-items:center;
+ gap:8px;
+ min-height:54px;
+ padding:8px 10px;
+ border-radius:14px;
+ border:1.5px solid color-mix(in srgb,var(--ch-color) 24%,var(--g-border));
+ background:var(--g-surface-strong);
+ color:var(--g-text);
+ cursor:pointer;
+ box-shadow:0 3px 0 color-mix(in srgb,var(--ch-color) 16%,var(--g-toy-lip));
+ transition:transform .12s ease,border-color .15s ease,background .15s ease,box-shadow .15s ease;
+}
+.gstudio-ch-btn.is-mobile{
+ flex-direction:column;
+ justify-content:center;
+ gap:3px;
+ min-height:48px;
+ padding:5px 4px;
+ border-radius:13px;
+}
+.gstudio-ch-btn:hover{border-color:color-mix(in srgb,var(--ch-color) 62%,var(--g-border))}
+.gstudio-ch-btn:active{transform:translateY(2px);box-shadow:none}
+.gstudio-ch-btn[data-active="true"]{
+ border-color:var(--ch-lip);
+ background:linear-gradient(135deg,var(--ch-color) 0%,color-mix(in srgb,var(--ch-color) 76%,var(--g-deep)) 100%);
+ color:#ffffff;
+ box-shadow:0 3px 0 var(--ch-lip),0 6px 14px -4px color-mix(in srgb,var(--ch-color) 55%,transparent);
+}
+.gstudio-ch-led{
+ width:7px;
+ height:7px;
+ flex-shrink:0;
+ border-radius:999px;
+ background:color-mix(in srgb,var(--g-text-muted) 40%,transparent);
+}
+.gstudio-ch-btn.is-mobile .gstudio-ch-led{
+ position:absolute;
+ top:5px;
+ inset-inline-end:6px;
+ width:6px;
+ height:6px;
+}
+.gstudio-ch-btn[data-active="true"] .gstudio-ch-led{
+ background:var(--g-warm,#ffd43b);
+ box-shadow:0 0 8px var(--g-warm,#ffd43b);
+}
+
+/* Recessed Theme-Synced Console Module Bay */
+.gstudio-bay{
+ padding:16px;
+ border-radius:18px;
+ border:1.5px solid color-mix(in srgb,var(--ch-color,var(--g-teal)) 26%,var(--g-border));
+ background:
+  radial-gradient(ellipse 85% 40% at 50% 0%,color-mix(in srgb,var(--ch-color,var(--g-teal)) 9%,transparent) 0%,transparent 68%),
+  var(--g-surface-strong);
+ color:var(--g-text);
+ box-shadow:inset 0 2px 8px color-mix(in srgb,var(--g-deep) 6%,transparent);
+}
+.gstudio-label{
+ display:block;
+ margin-bottom:6px;
+ font-size:11.5px;
+ font-weight:850;
+ color:var(--g-text-secondary);
+}
+
+/* Engraved Nameplate */
+.gstudio-name-plate{
+ padding:12px;
+ border-radius:15px;
+ border:1.5px solid color-mix(in srgb,var(--g-teal) 26%,var(--g-border));
+ background:color-mix(in srgb,var(--g-accent-soft) 52%,var(--g-surface-soft));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+}
+.gstudio-input,.gstudio-textarea{
+ width:100%;
+ border-radius:12px;
+ border:1.5px solid var(--g-border);
+ background:var(--g-input-bg);
+ color:var(--g-text);
+ padding:9px 12px;
+ font-size:13px;
+ font-weight:700;
+ outline:none;
+ box-shadow:inset 0 2px 4px color-mix(in srgb,var(--g-deep) 8%,transparent);
+ transition:border-color .15s ease,box-shadow .15s ease;
+}
+.gstudio-input::placeholder,.gstudio-textarea::placeholder{color:var(--g-text-muted);font-weight:600;opacity:.75}
+.gstudio-textarea{resize:vertical;line-height:1.7}
+.gstudio-input:focus,.gstudio-textarea:focus{
+ border-color:var(--ch-color,var(--g-teal));
+ box-shadow:0 0 0 3px color-mix(in srgb,var(--ch-color,var(--g-teal)) 24%,transparent);
+}
+
+/* Role Pads & EQ Vibe Cartridges */
+.gstudio-role-pad{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ min-height:58px;
+ padding:7px 6px;
+ border-radius:14px;
+ border:1.5px solid var(--g-border);
+ background:var(--g-surface-soft);
+ color:var(--g-text);
+ cursor:pointer;
+ box-shadow:0 3px 0 var(--g-toy-lip);
+ transition:transform .12s ease,border-color .15s ease,background .15s ease;
+}
+.gstudio-role-pad:hover{border-color:color-mix(in srgb,var(--ch-color,var(--g-coral)) 55%,var(--g-border));transform:translateY(-1px)}
+.gstudio-role-pad:active{transform:translateY(2px);box-shadow:none}
+.gstudio-role-pad[data-selected="true"]{
+ border-color:var(--g-coral,#ff7a59);
+ background:color-mix(in srgb,var(--g-coral,#ff7a59) 18%,var(--g-surface-strong));
+ color:var(--g-text);
+ box-shadow:0 3px 0 color-mix(in srgb,var(--g-coral,#ff7a59) 65%,var(--g-deep));
+}
+
+.gstudio-eq-cartridge{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ min-height:58px;
+ padding:8px 10px;
+ border-radius:15px;
+ border:1.5px solid color-mix(in srgb,var(--vibe-color) 28%,var(--g-border));
+ background:color-mix(in srgb,var(--vibe-color) 8%,var(--g-surface-soft));
+ color:var(--g-text);
+ cursor:pointer;
+ box-shadow:0 3px 0 color-mix(in srgb,var(--vibe-color) 20%,var(--g-toy-lip));
+ transition:transform .12s ease,border-color .15s ease,background .15s ease;
+}
+.gstudio-eq-cartridge .vibe-sticker-icon{width:34px;height:34px}
+.gstudio-eq-cartridge .vibe-sticker-icon svg{width:32px;height:32px}
+.gstudio-eq-cartridge:hover{border-color:var(--vibe-color);transform:translateY(-1px)}
+.gstudio-eq-cartridge:active{transform:translateY(2px);box-shadow:none}
+.gstudio-eq-cartridge[data-selected="true"]{
+ border-width:2px;
+ border-color:var(--vibe-color);
+ background:color-mix(in srgb,var(--vibe-color) 18%,var(--g-surface-strong));
+ box-shadow:0 3px 0 var(--vibe-color);
+}
+
+/* Physical Studio Mixing Console Faders */
+.gstudio-fader-unit{
+ padding:10px 12px 12px;
+ border-radius:14px;
+ border:1.5px solid color-mix(in srgb,var(--fader-color,var(--g-teal)) 26%,var(--g-border));
+ background:color-mix(in srgb,var(--fader-color,var(--g-teal)) 6%,var(--g-surface-soft));
+}
+.gstudio-led-readout{
+ padding:2px 7px;
+ border-radius:7px;
+ border:1px solid color-mix(in srgb,var(--fader-color,var(--g-teal)) 36%,var(--g-border));
+ background:var(--g-surface-strong);
+ color:var(--g-text);
+ font-size:11px;
+ font-weight:900;
+}
+.gstudio-fader-groove{
+ position:relative;
+ display:flex;
+ align-items:center;
+ height:30px;
+ padding-inline:4px;
+ border-radius:10px;
+ border:1px solid var(--g-border);
+ background:color-mix(in srgb,var(--g-deep) 14%,var(--g-surface-muted));
+ box-shadow:inset 0 2px 5px color-mix(in srgb,var(--g-deep) 18%,transparent);
+}
+.gstudio-fader-ticks{
+ position:absolute;
+ inset-inline:12px;
+ top:50%;
+ transform:translateY(-50%);
+ display:flex;
+ justify-content:space-between;
+ pointer-events:none;
+}
+.gstudio-fader-ticks i{
+ display:block;
+ width:1px;
+ height:12px;
+ background:color-mix(in srgb,var(--g-text-muted) 42%,transparent);
+}
+.gstudio-fader-led-bar{
+ position:absolute;
+ inset-inline-start:4px;
+ height:7px;
+ border-radius:999px;
+ pointer-events:none;
+ opacity:.9;
+ transition:width .1s ease;
+}
+.gstudio-fader-range{
+ position:relative;
+ z-index:2;
+ width:100%;
+ height:28px;
+ margin:0;
+ appearance:none;
+ -webkit-appearance:none;
+ background:transparent;
+ cursor:pointer;
+}
+.gstudio-fader-range::-webkit-slider-thumb{
+ -webkit-appearance:none;
+ appearance:none;
+ width:22px;
+ height:22px;
+ border-radius:7px;
+ border:1.5px solid var(--g-border-strong);
+ background:
+  linear-gradient(90deg,transparent 42%,var(--g-text) 42% 58%,transparent 58%),
+  linear-gradient(180deg,#ffffff 0%,#e2e8f0 60%,#cbd5e1 100%);
+ box-shadow:0 3px 6px rgba(0,0,0,.32),inset 0 1px 0 #fff;
+}
+.gstudio-fader-range::-moz-range-thumb{
+ width:22px;
+ height:22px;
+ border-radius:7px;
+ border:1.5px solid var(--g-border-strong);
+ background:
+  linear-gradient(90deg,transparent 42%,var(--g-text) 42% 58%,transparent 58%),
+  linear-gradient(180deg,#ffffff 0%,#e2e8f0 60%,#cbd5e1 100%);
+ box-shadow:0 3px 6px rgba(0,0,0,.32),inset 0 1px 0 #fff;
+}
+
+/* ---------- CH 2: On-Set Wardrobe Rack & Props Shelf ---------- */
+.gstudio-color-deck{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:10px 12px;
+ border-radius:15px;
+ border:1.5px solid color-mix(in srgb,var(--g-teal) 26%,var(--g-border));
+ background:color-mix(in srgb,var(--g-accent-soft) 58%,var(--g-surface-soft));
+}
+.gstudio-garment-peg{
+ position:relative;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:flex-start;
+ gap:4px;
+ min-height:94px;
+ padding:12px 6px 8px;
+ border-radius:15px;
+ border:1.5px solid var(--g-border);
+ background:var(--g-surface-soft);
+ color:var(--g-text);
+ cursor:pointer;
+ box-shadow:0 3px 0 var(--g-toy-lip);
+ transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
+}
+.gstudio-garment-peg:hover{transform:translateY(-2px);border-color:var(--tile-swatch,var(--g-teal))}
+.gstudio-garment-peg:active{transform:translateY(2px);box-shadow:none}
+.gstudio-garment-peg[data-selected="true"]{
+ border-width:2px;
+ border-color:var(--g-teal);
+ background:color-mix(in srgb,var(--g-teal) 14%,var(--g-surface-strong));
+ box-shadow:0 3px 0 color-mix(in srgb,var(--g-teal) 65%,var(--g-deep));
+}
+.gstudio-peg-hook{
+ position:absolute;
+ top:5px;
+ left:50%;
+ transform:translateX(-50%);
+ width:14px;
+ height:5px;
+ border-radius:999px;
+ background:linear-gradient(180deg,var(--g-isl-bamboo-hi,#f0d784) 0%,var(--g-isl-bamboo-mid,#caa14e) 100%);
+ box-shadow:0 1px 2px rgba(0,0,0,.3);
+}
+.gstudio-garment-thumb{
+ display:grid;
+ place-items:center;
+ width:54px;
+ height:54px;
+}
+.gstudio-garment-thumb canvas{
+ width:52px;
+ height:52px;
+ image-rendering:pixelated;
+ filter:drop-shadow(0 4px 5px rgba(14,24,36,.28));
+}
+.gstudio-garment-thumb .fit-none{
+ display:grid;
+ place-items:center;
+ width:44px;
+ height:44px;
+ border-radius:11px;
+ border:1.5px dashed color-mix(in srgb,var(--g-teal) 45%,var(--g-border));
+ background:var(--g-surface-muted);
+ color:var(--g-text-muted);
+ font-size:17px;
+ font-weight:900;
+}
+.gstudio-tally-check{
+ position:absolute;
+ top:6px;
+ inset-inline-start:6px;
+ display:grid;
+ place-items:center;
+ width:18px;
+ height:18px;
+ border-radius:999px;
+ background:linear-gradient(145deg,var(--g-warm,#ffd43b),#f59e0b);
+ color:#451a03;
+ border:1.5px solid #fffbeb;
+ box-shadow:0 2px 4px rgba(0,0,0,.25);
+}
+
+.gstudio-prop-cubby{
+ position:relative;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ min-height:84px;
+ padding:9px 6px;
+ border-radius:14px;
+ border:1.5px solid var(--g-border);
+ background:var(--g-surface-soft);
+ color:var(--g-text);
+ cursor:pointer;
+ box-shadow:0 2px 0 var(--g-toy-lip);
+ transition:transform .14s ease,border-color .14s ease;
+}
+.gstudio-prop-cubby .wardrobe-icon{width:38px;height:38px}
+.gstudio-prop-cubby .wardrobe-icon svg{width:36px;height:36px}
+.gstudio-prop-cubby:hover{transform:translateY(-2px);border-color:var(--g-teal)}
+.gstudio-prop-cubby[data-selected="true"]{
+ border-width:2px;
+ border-color:var(--g-teal);
+ background:color-mix(in srgb,var(--g-teal) 15%,var(--g-surface-strong));
+ box-shadow:0 3px 0 color-mix(in srgb,var(--g-teal) 60%,var(--g-deep));
+}
+
+/* ---------- CH 3: Illuminated Soundboard Pads ---------- */
+.gstudio-pad-master,.gstudio-hardware-btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ min-height:36px;
+ padding:0 12px;
+ border-radius:11px;
+ font-size:11.5px;
+ font-weight:900;
+ cursor:pointer;
+ transition:transform .12s ease,filter .12s ease;
+}
+.gstudio-pad-master{
+ border:1.5px solid color-mix(in srgb,var(--g-coral) 75%,#fff);
+ background:linear-gradient(135deg,var(--g-coral,#ff7a59) 0%,var(--g-aqua,#20b7ec) 100%);
+ color:#fff;
+ box-shadow:0 3px 0 color-mix(in srgb,var(--g-deep) 65%,#000);
+}
+.gstudio-pad-master:active{transform:translateY(2px);box-shadow:none}
+.gstudio-hardware-btn{
+ border:1.5px solid var(--g-border);
+ background:var(--g-surface-soft);
+ color:var(--g-text);
+ box-shadow:0 2px 0 var(--g-toy-lip);
+}
+.gstudio-hardware-btn:hover{border-color:var(--g-border-strong)}
+.gstudio-hardware-btn:active{transform:translateY(2px);box-shadow:none}
+.gstudio-hardware-btn.is-danger{
+ border-color:var(--g-danger-border);
+ background:var(--g-danger-bg);
+ color:var(--g-danger-text);
+}
+
+.gstudio-mpc-pad{
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+ padding:8px;
+ border-radius:15px;
+ border:1.5px solid var(--g-border);
+ background:var(--g-surface-soft);
+ color:var(--g-text);
+ opacity:.76;
+ box-shadow:0 3px 0 var(--g-toy-lip);
+ transition:transform .12s ease,border-color .15s ease,opacity .15s ease;
+}
+.gstudio-mpc-pad[data-enabled="true"]{opacity:1}
+.gstudio-mpc-pad[data-playing="true"]{
+ opacity:1;
+ border-width:2px;
+ border-color:var(--g-aqua);
+ background:color-mix(in srgb,var(--g-aqua) 16%,var(--g-surface-strong));
+ box-shadow:0 3px 0 color-mix(in srgb,var(--g-aqua) 65%,var(--g-deep));
+}
+.gstudio-mpc-pad .motion-sticker-icon{width:38px;height:38px}
+.gstudio-mpc-pad .motion-sticker-icon svg{width:36px;height:36px}
+.gstudio-playing-badge{
+ position:absolute;
+ bottom:-2px;
+ inset-inline-end:-4px;
+ display:grid;
+ place-items:center;
+ width:18px;
+ height:18px;
+ border-radius:999px;
+ border:2px solid var(--g-surface-strong);
+ background:var(--g-aqua);
+ color:#fff;
+}
+.gstudio-rocker-switch{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ width:100%;
+ min-height:30px;
+ border-radius:10px;
+ border:1px solid var(--g-border);
+ background:var(--g-surface-muted);
+ color:var(--g-text-muted);
+ font-size:10.5px;
+ font-weight:850;
+ cursor:pointer;
+}
+.gstudio-tally-dot{
+ width:7px;
+ height:7px;
+ border-radius:999px;
+ background:color-mix(in srgb,var(--g-text-muted) 45%,transparent);
+}
+.gstudio-rocker-switch[data-on="true"]{
+ border-color:color-mix(in srgb,var(--g-teal) 50%,var(--g-border));
+ background:var(--g-accent-soft);
+ color:var(--g-accent-ink);
+}
+.gstudio-rocker-switch[data-on="true"] .gstudio-tally-dot{
+ background:var(--g-teal);
+ box-shadow:0 0 8px var(--g-teal);
+}
+
+/* ---------- CH 4: Director's Teleprompter & Script Sheet ---------- */
+.gstudio-teleprompter{
+ padding:12px;
+ border-radius:15px;
+ border:1.5px solid color-mix(in srgb,#8b5cf6 26%,var(--g-border));
+ background:color-mix(in srgb,#8b5cf6 7%,var(--g-surface-soft));
+}
+.gstudio-prompter-badge{
+ padding:2px 7px;
+ border-radius:6px;
+ border:1px solid color-mix(in srgb,#8b5cf6 42%,transparent);
+ background:color-mix(in srgb,#8b5cf6 18%,var(--g-surface-strong));
+ color:var(--g-text);
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:.08em;
+}
+.gstudio-prompter-input{
+ width:100%;
+ border-radius:12px;
+ border:1.5px solid var(--g-border);
+ background:var(--g-input-bg);
+ color:var(--g-text);
+ padding:10px 12px;
+ font-size:13px;
+ font-weight:700;
+ line-height:1.65;
+ outline:none;
+ resize:vertical;
+}
+.gstudio-prompter-input:focus{
+ border-color:#8b5cf6;
+ box-shadow:0 0 0 3px rgba(139,92,246,.22);
+}
+.gstudio-starter-chip{
+ padding:6px 10px;
+ border-radius:10px;
+ border:1px solid var(--g-border);
+ background:var(--g-surface-strong);
+ color:var(--g-text-secondary);
+ font-size:11px;
+ font-weight:700;
+ cursor:pointer;
+ transition:border-color .12s ease,color .12s ease,transform .12s ease;
+}
+.gstudio-starter-chip:hover{
+ border-color:#8b5cf6;
+ color:var(--g-text);
+ transform:translateY(-1px);
+}
+.gstudio-script-sheet{
+ padding:12px;
+ border-radius:15px;
+ border:1.5px solid var(--g-border);
+ background:var(--g-surface-soft);
+}
+
+/* ---------- Console Master Action Footer ---------- */
+.gstudio-console-footer{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:10px;
+ margin-top:10px;
+ padding:10px 12px;
+ border-radius:16px;
+ border:1.5px solid var(--g-border);
+ background:var(--g-surface-strong);
+ box-shadow:var(--g-card-lip);
+}
+
+@media(max-width:640px){
+ .gstudio-console{padding:9px;border-radius:18px}
+ .gstudio-bay{padding:12px;border-radius:14px}
+ .gstudio-console-footer{padding:9px}
+}
+
+
